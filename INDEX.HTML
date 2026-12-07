@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b35">
+<title>Dream Fly DM | Reserva tu vuelo</title>
+<style>
+:root{--navy:#071b35;--blue:#0878d1;--cyan:#38c6df;--gold:#efb844;--ink:#14283e;--muted:#64758a;--bg:#f3f7fb;--line:#dce5ef;--white:#fff;--shadow:0 18px 55px #071b3518}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#75c9f5 0%,#b9e5fb 42%,#e8f7ff 100%);background-attachment:fixed;position:relative;isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 190px 65px at 12% 15%,#ffffffd9 0 48%,transparent 70%),radial-gradient(ellipse 150px 55px at 20% 14%,#ffffffd9 0 48%,transparent 70%),radial-gradient(ellipse 210px 70px at 78% 24%,#ffffffc9 0 48%,transparent 70%),radial-gradient(ellipse 155px 58px at 88% 23%,#ffffffc9 0 48%,transparent 70%),radial-gradient(ellipse 230px 75px at 42% 66%,#ffffffa8 0 48%,transparent 70%),radial-gradient(ellipse 170px 60px at 52% 65%,#ffffffa8 0 48%,transparent 70%)}header,.hero,main,footer{position:relative;z-index:1}main{position:relative}.panel{background:#ffffffed;backdrop-filter:blur(7px)}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{height:76px;background:#071b35;color:white;display:flex;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 5px 25px #071b3522}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:1.18rem;font-weight:900;letter-spacing:.4px}.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-size:20px}.brand em{font-style:normal;color:var(--cyan)}.navnote{font-size:.85rem;color:#d2e2f1}
+.hero{color:white;min-height:350px;display:flex;align-items:center;background:linear-gradient(90deg,#06172beF,#06172b70),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85') center/cover}.hero h1{font-size:clamp(2.5rem,5vw,4.3rem);line-height:1.02;letter-spacing:-2px;margin:0 0 14px}.hero p{color:#e4edf6;max-width:600px;line-height:1.65;font-size:1.05rem}.eyebrow{color:var(--cyan);font-weight:850;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}.hero .wrap{padding:60px 0}
+main{min-height:60vh}.panel{background:white;border-radius:22px;box-shadow:var(--shadow);padding:26px;margin:28px auto}.panel h2{margin:0 0 8px;font-size:1.55rem}.sub{color:var(--muted);margin:0 0 22px;line-height:1.6}.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.field label{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin:0 0 7px}.field input,.field select{width:100%;height:49px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:#fbfdff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0878d11a}.btn{border:0;border-radius:11px;padding:13px 18px;font-weight:850;transition:.2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}.primary{background:var(--blue);color:white}.gold{background:var(--gold);color:#182a3c}.secondary{background:#edf3f8;color:var(--ink)}.full{width:100%}.searchrow{display:flex;align-items:end;gap:12px}.searchrow .field{flex:1}.hidden{display:none!important}
+.steps{display:flex;gap:7px;flex-wrap:wrap;margin:24px auto 0}.step{padding:9px 13px;border-radius:30px;background:#edf2f7;color:#718096;font-size:.8rem;font-weight:800}.step.active{background:#e5f5ff;color:#066eb9}
+.flightlist{display:grid;gap:14px}.flight{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:1.1fr 1fr 1fr auto;align-items:center;gap:14px}.airline{font-weight:900}.flight small{color:var(--muted)}.route{display:flex;align-items:center;gap:12px}.route strong{font-size:1.25rem}.route .line{height:1px;background:#b7c8d8;flex:1;position:relative}.route .line:after{content:"✈";position:absolute;left:45%;top:-12px;background:white;padding:0 5px;color:var(--blue)}.price{font-size:1.35rem;font-weight:900;color:var(--blue)}.faregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.fare{border:1.5px solid var(--line);border-radius:17px;padding:20px;display:flex;flex-direction:column;gap:12px}.fare.selected{border-color:var(--blue);box-shadow:0 0 0 3px #0878d11a}.fare h3{margin:0;font-size:1.25rem}.fare .price{font-size:1.65rem}.fare ul{padding-left:19px;margin:0;color:#4c6075;line-height:1.85;font-size:.92rem;flex:1}.fare .btn{margin-top:5px}.recommended{font-size:.7rem;background:#e9f7fc;color:#0878a5;border-radius:30px;padding:5px 9px;align-self:flex-start;font-weight:850}
+.summary{background:#f1f7fc;border-radius:14px;padding:16px;margin-bottom:18px;line-height:1.7}.notice{background:#fff7e6;border:1px solid #f4dda6;color:#6c5117;padding:12px 14px;border-radius:12px;font-size:.85rem;line-height:1.5;margin:14px 0}.paymentgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.paymentgrid .wide{grid-column:span 2}.payment-actions{display:flex;gap:10px;align-items:center;margin-top:18px}.seatlegend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin:14px 0}.legendbox{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:5px}.seatmap{background:#f6f9fc;border-radius:18px;padding:22px;max-width:560px;margin:20px auto}.plane-label{text-align:center;color:var(--muted);font-size:.78rem;font-weight:850;letter-spacing:2px;margin-bottom:15px}.seatrow{display:grid;grid-template-columns:1fr 1fr 24px 1fr 1fr;gap:8px;align-items:center;margin:8px 0}.rownum{text-align:center;color:#8191a3;font-size:.75rem}.seat{height:48px;min-width:0;border:1px solid #9fb5c8;background:white;border-radius:9px;color:#35516a;font-size:.72rem;font-weight:850;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;line-height:1.05}.seat .seat-fee{font-size:.58rem;color:#a66b00;font-weight:900}.seat.premium{border-color:#e3b64e;background:#fff8e7}.seat.selected .seat-fee{color:#fff}.seat:hover:not(:disabled){border-color:var(--blue);background:#eaf6ff}.seat.selected{background:var(--blue);border-color:var(--blue);color:white}.seat.occupied{background:#dbe3eb;border-color:#dbe3eb;color:#94a1ad;cursor:not-allowed}.seat:disabled{opacity:1}.seat-legs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto}.seat-leg-btn{border:1px solid #c5d5e3;background:#fff;color:#29465f;border-radius:999px;padding:10px 15px;font-weight:850}.seat-leg-btn.active{background:#0878d1;color:#fff;border-color:#0878d1}.seat-map-note{font-size:.82rem;color:#61758a;text-align:center;line-height:1.5}.seatmap{width:100%}.boarding{max-width:650px;margin:15px auto;border:1px solid #cbd9e6;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:white}.boardingtop{background:var(--navy);color:white;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}.boardingtop h3{margin:0}.boardingbody{padding:24px}.boardingroute{display:flex;justify-content:space-between;align-items:center;text-align:center;padding:22px 0;border-bottom:1px dashed #b9c8d7}.boardingroute strong{font-size:2rem}.boardingroute span{display:block;color:var(--muted);font-size:.78rem}.boardinggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:20px}.boardinggrid small{display:block;color:var(--muted);font-size:.7rem;font-weight:800;letter-spacing:.5px}.boardinggrid strong{display:block;margin-top:5px;font-size:1rem;overflow-wrap:anywhere}.boardingfoot{background:#f2f7fb;padding:14px 24px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.code{font-size:1.2rem;letter-spacing:2px;color:var(--blue)}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0}.emailrow{display:flex;gap:10px;margin-top:12px}.emailrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px}.muted{color:var(--muted);font-size:.82rem;line-height:1.5}
+footer{background:#041326;color:#b7c8d9;padding:28px 0;text-align:center;font-size:.85rem;margin-top:70px}.toast{position:fixed;right:18px;bottom:18px;background:#102c48;color:white;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);display:none;z-index:80;max-width:min(420px,calc(100% - 36px));line-height:1.5}.toast.show{display:block}
+@media(max-width:800px){.formgrid{grid-template-columns:1fr 1fr}.flight{grid-template-columns:1fr 1fr}.faregrid{grid-template-columns:1fr}.hero{min-height:320px}.paymentgrid{grid-template-columns:1fr}.paymentgrid .wide{grid-column:auto}}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}.panel{padding:18px;margin:18px auto}.hero .wrap{padding:45px 0}.formgrid{grid-template-columns:1fr 1fr}.searchrow{display:block}.searchrow .btn{width:100%;margin-top:12px}.flight{grid-template-columns:1fr 1fr}.flight .btn{grid-column:span 2}.route strong{font-size:1.05rem}.boardinggrid{grid-template-columns:1fr 1fr}.boardingroute strong{font-size:1.55rem}.emailrow{display:block}.emailrow button{width:100%;margin-top:8px}.payment-actions{display:block}.payment-actions button{width:100%;margin-top:8px}}
+@media print{header,.hero,.steps,.actions,.emailrow,footer,.no-print{display:none!important}body{background:white}.panel{box-shadow:none;border:0;margin:0;padding:0}.boarding{box-shadow:none;max-width:100%;border:1px solid #aaa}#ticketInvoice{display:block!important;break-before:page;page-break-before:always}.invoice-sheet{break-after:auto;page-break-after:auto}}
+
+.navlinks{display:flex;align-items:center;gap:18px}
+.navlinks>a,.menu-toggle{color:#d2e2f1;font-size:.86rem;font-weight:800;background:none;border:0;padding:10px 0;white-space:nowrap}
+.navlinks>a:hover,.menu-toggle:hover{color:var(--cyan)}
+.menu-group{position:relative}
+.menu-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;width:230px;padding:9px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px #071b3528;z-index:50}
+.menu-group.open .menu-dropdown{display:block}
+.menu-dropdown a{display:block;padding:10px 12px;border-radius:9px;font-size:.88rem;font-weight:750}
+.menu-dropdown a:hover{background:#eef7fc;color:var(--blue)}
+.destinations-section{padding:30px 0 8px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:22px 0}
+.section-heading h2{margin:0;font-size:1.7rem;color:var(--ink)}
+.section-heading p{margin:7px 0 0;color:var(--muted)}
+.destination-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.destination-card{position:relative;min-height:205px;border:0;padding:0;overflow:hidden;border-radius:17px;text-align:left;color:white;background:#102c48;box-shadow:var(--shadow)}
+.destination-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.destination-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06172be8 0%,#06172b05 75%)}
+.destination-card:hover img{transform:scale(1.06)}
+.destination-info{position:absolute;z-index:1;left:15px;right:15px;bottom:14px}
+.destination-info strong{display:block;font-size:1.12rem}
+.destination-info span{font-size:.78rem;color:#dceaf6}
+.destination-info em{display:block;margin-top:7px;color:#6ee2ed;font-size:.74rem;font-style:normal;font-weight:900;letter-spacing:.5px}
+.feature-panel{margin-top:22px}
+.field input.uppercase{text-transform:uppercase;letter-spacing:2px}
+.result-card{border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:14px;background:#fff}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}
+.result-grid small{display:block;color:var(--muted);font-size:.7rem;font-weight:850;letter-spacing:.5px}
+.result-grid strong{display:block;margin-top:5px}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product-card{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white;display:flex;flex-direction:column}
+.product-card img{width:100%;height:165px;object-fit:cover;background:#edf3f8}
+.product-info{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product-info small{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+.product-info h3{margin:0;font-size:1.05rem}
+.product-info p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45;flex:1}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.product-price{font-weight:900;color:var(--blue);font-size:1.1rem}
+.cart-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart-line button{border:0;background:none;color:#b43b3b;font-weight:800}
+.employee-modal{position:fixed;inset:0;background:#041326b8;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.employee-modal.show{display:flex}
+.employee-box{width:min(440px,100%);background:#fff;border-radius:20px;padding:25px;box-shadow:0 20px 60px #0004}
+.employee-box h2{margin:0 0 8px}
+.employee-box p{color:var(--muted);line-height:1.5}
+.employee-actions{display:flex;gap:10px;margin-top:15px}
+@media(max-width:1050px){.navlinks{gap:11px}.navlinks>a,.menu-toggle{font-size:.78rem}.destination-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.navlinks{flex-wrap:wrap;justify-content:flex-end}.destination-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){header{height:auto;min-height:76px;padding:8px 0}.nav{align-items:flex-start;gap:8px}.brand{font-size:.9rem}.navlinks{gap:5px 12px;max-width:72%;justify-content:flex-end}.navlinks>a,.menu-toggle{font-size:.72rem;padding:6px 0}.menu-dropdown{right:0;width:210px}.destination-grid{grid-template-columns:1fr 1fr;gap:9px}.destination-card{min-height:160px}.destination-info{left:10px;bottom:10px}.destination-info strong{font-size:.95rem}.destination-info span{font-size:.7rem}.product-grid{grid-template-columns:1fr 1fr;gap:10px}.product-card img{height:120px}.product-info{padding:11px}.product-info h3{font-size:.9rem}.product-info p{font-size:.76rem}.result-grid{grid-template-columns:1fr 1fr}.employee-actions{display:block}.employee-actions button{width:100%;margin-top:8px}}
+
+
+
+.navlinks{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.navlinks .menu-toggle{border:1px solid #ffffff35;border-radius:999px;padding:9px 13px;background:#ffffff0d;color:#eaf5ff;font-size:.8rem;font-weight:800;cursor:pointer}
+.navlinks .menu-toggle:hover{background:#ffffff20;color:#fff}
+.feature-modal{position:fixed;inset:0;background:#041326c7;display:none;align-items:center;justify-content:center;padding:18px;z-index:90;overflow:auto}
+.feature-modal.show{display:flex}
+.feature-modal-box{width:min(1080px,100%);max-height:92vh;overflow:auto;background:#f5f8fc;border-radius:22px;padding:22px;box-shadow:0 24px 70px #0005}
+.modal-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px}
+.modal-heading h2{margin:0}
+.modal-close{width:38px;height:38px;border:0;border-radius:50%;font-size:1.6rem;background:#e6edf5;color:#18324d;cursor:pointer}
+.feature-modal .feature-panel{margin:0;box-shadow:none}
+.feature-modal .destinations-section{padding:0}
+.feature-modal .section-heading{margin-bottom:14px}
+.feature-modal .product-grid{margin-top:12px}
+@media(max-width:800px){.nav{align-items:flex-start}.navlinks{justify-content:flex-end;gap:6px}.navlinks .menu-toggle{font-size:.72rem;padding:7px 9px}.feature-modal-box{padding:14px}}
+
+
+
+.travel-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;background:linear-gradient(135deg,#071b35,#0b4770);color:#fff;border-radius:20px;padding:20px;margin:8px 0 26px;overflow:hidden}
+.travel-intro-copy{padding:8px 10px}.travel-intro-copy .eyebrow{color:#72e3ef}
+.travel-intro-copy h2{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.12;margin:9px 0 12px;color:#fff}
+.travel-intro-copy p{color:#e0edf7;line-height:1.65;margin:0}
+.travel-family-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:220px}
+.travel-family-photos img{width:100%;height:100%;min-height:220px;object-fit:cover;border-radius:14px}
+.travel-family-photos img:last-child{margin-top:22px;height:calc(100% - 22px)}
+.safety-note{display:flex;align-items:center;gap:12px;background:#eaf7fb;border:1px solid #cceaf2;border-radius:14px;padding:13px 16px;margin:0 0 22px;color:#17445c;line-height:1.5}
+.safety-note strong{color:#0878a5}
+@media(max-width:760px){.travel-intro{grid-template-columns:1fr}.travel-family-photos{min-height:170px}.travel-family-photos img{min-height:170px}}
+
+.about-block,.promo-block{padding:8px 4px 22px}.about-block h2,.promo-block h2{margin:8px 0 12px;color:var(--ink)}.about-block p{line-height:1.65;color:var(--muted);max-width:850px}.promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 20px}.promo-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:white}.promo-card img{width:100%;height:145px;object-fit:cover;display:block}.promo-card div{padding:13px}.promo-card small{font-size:.68rem;letter-spacing:1px;color:var(--blue);font-weight:900}.promo-card h3{margin:6px 0}.promo-card p{margin:0 0 9px;color:var(--muted);font-size:.88rem}.promo-card strong{color:var(--blue)}.invoice-sheet{background:white;color:#172b42;border:1px solid #d8e1eb;border-radius:12px;padding:26px;margin:24px auto;max-width:820px;box-shadow:0 8px 26px #0a2b4810}.invoice-head{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #173d60;padding-bottom:16px}.invoice-brand{font-weight:950;letter-spacing:2px;color:#0878d1}.invoice-head h2{margin:7px 0 2px;font-size:1.35rem}.invoice-head p,.invoice-legal{color:#697b8d;font-size:.78rem}.invoice-stamp{border:1px solid #b9c8d7;border-radius:8px;padding:10px;text-align:center;font-size:.75rem;align-self:start}.invoice-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0;padding:12px;background:#f4f7fa;border-radius:8px;font-size:.88rem}.invoice-table{width:100%;border-collapse:collapse;margin:16px 0}.invoice-table th,.invoice-table td{padding:10px 8px;border-bottom:1px solid #e1e7ee;text-align:left;font-size:.88rem}.invoice-table th:last-child,.invoice-table td:last-child{text-align:right}.invoice-totals{width:min(340px,100%);margin-left:auto}.invoice-total-row{display:flex;justify-content:space-between;padding:5px 0;font-size:.9rem}.invoice-total-row.grand{border-top:2px solid #173d60;margin-top:7px;padding-top:10px;font-weight:900;font-size:1.05rem}.invoice-legal{border-top:1px dashed #c5d0dc;padding-top:12px;margin-top:18px}.invoice-actions{justify-content:center}.duty-invoice-result{margin-top:20px}.duty-invoice-result .invoice-sheet{margin:14px 0;box-shadow:none}
+@media(max-width:760px){.promo-grid{grid-template-columns:1fr}.invoice-meta{grid-template-columns:1fr}.invoice-sheet{padding:15px}.invoice-head{flex-direction:column}}
+@media print{.invoice-actions,.duty-invoice-result .payment-actions{display:none!important}#ticketInvoice{display:block!important;break-before:page;page-break-before:always}.invoice-sheet{box-shadow:none;border:0;border-radius:0;margin:0;max-width:none;min-height:95vh;padding:18mm 15mm;break-after:auto;page-break-after:auto}}
+
+
+.checkin-box{margin-top:18px;padding:18px;border:1px solid #d5e2ed;border-radius:16px;background:#f8fbfe}
+.checkin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.checkin-grid .wide{grid-column:1/-1}
+.checkin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.scan-panel{padding:14px;border:1px dashed #7ba8c9;border-radius:13px;background:#eef8ff;margin:12px 0}
+.scan-status{font-size:.84rem;color:#47647d;line-height:1.5;margin-top:8px}
+.checkin-state{display:inline-block;padding:5px 9px;border-radius:999px;background:#e7f7ef;color:#16764a;font-size:.75rem;font-weight:850}
+@media(max-width:600px){.checkin-grid{grid-template-columns:1fr}.checkin-grid .wide{grid-column:auto}.checkin-actions button{width:100%}}
+
+
+
+/* Nuevo diseño de cabina: 30 filas, estilo moderno y desplazamiento vertical */
+.checkin-passenger-intro{background:#edf7ff;border:1px solid #c9e4f7;border-radius:14px;padding:14px 16px;margin:12px 0}
+.checkin-passenger-list{display:grid;gap:14px;margin:14px 0}
+.checkin-passenger-card{min-width:0;border:1px solid #cbddea;border-radius:15px;padding:14px;background:#fff}
+.checkin-passenger-card legend{font-weight:900;color:#123b5c;padding:0 8px}
+.checkin-passenger-card .checkin-grid{margin-top:8px}
+.seatmap{background:linear-gradient(160deg,#f0f8ff,#e4f0f8);border:1px solid #c7ddeb;border-radius:24px;padding:18px 14px;max-width:620px;max-height:72vh;overflow-y:auto;box-shadow:inset 0 1px 10px #16486a0c}
+.seatmap::-webkit-scrollbar{width:9px}.seatmap::-webkit-scrollbar-thumb{background:#a9c6dc;border-radius:20px}
+.seatrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px minmax(0,1fr) minmax(0,1fr);gap:7px;margin:6px 0}
+.seat{height:42px;border-radius:11px;border:1px solid #b5cbdc;background:linear-gradient(180deg,#fff,#f7fbff);box-shadow:0 2px 4px #244b6410;font-size:.7rem;transition:transform .15s,box-shadow .15s}
+.seat:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 10px #0878d126}
+.seat.premium{background:linear-gradient(180deg,#fff8e8,#ffefc7);border-color:#e5bd61}
+.seat.selected{background:linear-gradient(135deg,#0788df,#075db3);border-color:#075db3;box-shadow:0 3px 8px #0878d144;color:white}
+.seat.occupied{background:repeating-linear-gradient(135deg,#e1e8ee,#e1e8ee 5px,#d5dfe7 5px,#d5dfe7 10px);border-color:#cbd5df;color:#8293a2}
+.rownum{font-weight:850;color:#607d94;background:#dceaf4;border-radius:8px;padding:5px 2px}
+.plane-label{letter-spacing:2.5px;color:#47718d;font-size:.72rem}
+.seat-leg-btn{background:#f7fbff;border-color:#bfd3e2}
+.seat-leg-btn.active{background:linear-gradient(135deg,#0788df,#075db3);border-color:#075db3}
+@media(max-width:480px){.seatmap{padding:12px 8px}.seatrow{gap:4px}.seat{height:37px;font-size:.62rem}.seat .seat-fee{font-size:.5rem}.rownum{font-size:.65rem}}
+
+.step-loading{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e9f8ff 0%,#b9e5fb 52%,#77c8f0 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease;overflow:hidden}
+.step-loading.show{opacity:1;visibility:visible;pointer-events:auto}
+.loading-card{position:relative;z-index:2;width:min(430px,calc(100% - 38px));padding:42px 30px 34px;text-align:center;background:#ffffffed;border:1px solid #ffffff;border-radius:24px;box-shadow:0 22px 65px #0b47752b;color:#102d49}
+.loading-card>strong{display:block;margin-top:27px;font-size:1.35rem;letter-spacing:1.4px;font-weight:950;color:#0878d1}
+.loading-card p{margin:9px 0 6px;font-weight:800;font-size:1.02rem}.loading-caption{font-size:.82rem;color:#688097}
+.loading-route{height:54px;position:relative;display:flex;align-items:center;justify-content:space-between;margin:0 14px}
+.route-dot{width:13px;height:13px;border-radius:50%;background:#0878d1;box-shadow:0 0 0 6px #0878d11c;z-index:1}
+.route-line{position:absolute;left:7px;right:7px;top:26px;height:3px;border-radius:5px;background:repeating-linear-gradient(90deg,#79bce5 0 10px,transparent 10px 17px)}
+.loading-plane{position:absolute;top:7px;left:0;font-size:31px;color:#075fa9;filter:drop-shadow(0 4px 4px #174c7130);animation:flyAcross 4.5s cubic-bezier(.35,.05,.65,.95) both}
+@keyframes flyAcross{0%{left:0;transform:translateX(-15%) rotate(0deg)}45%{transform:translateX(-15%) rotate(-5deg)}100%{left:calc(100% - 29px);transform:translateX(0) rotate(0deg)}}
+.loading-cloud{position:absolute;width:180px;height:58px;border-radius:60px;background:#ffffff80;filter:blur(1px)}.loading-cloud:before,.loading-cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.loading-cloud:before{width:82px;height:82px;left:30px;top:-38px}.loading-cloud:after{width:68px;height:68px;right:25px;top:-25px}.cloud-one{left:-35px;top:18%;animation:cloudDrift 9s ease-in-out infinite alternate}.cloud-two{right:-45px;bottom:16%;transform:scale(.8);animation:cloudDrift 11s ease-in-out infinite alternate-reverse}@keyframes cloudDrift{to{translate:35px 0}}
+@media(prefers-reduced-motion:reduce){.loading-plane,.loading-cloud{animation:none}.loading-plane{left:calc(100% - 29px)}}
+
+/* Tablero de horarios DREAM FLY DM */
+.schedule-panel{background:#fff;border-radius:18px;padding:20px;margin:0;box-shadow:none}
+.schedule-summary{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#071b35,#104b78);color:#fff;border-radius:15px;padding:17px 19px;margin:12px 0 18px}
+.schedule-summary strong{font-size:1.05rem}.schedule-summary small{display:block;color:#c9e5f7;margin-top:4px}
+.schedule-table-wrap{overflow-x:auto;border:1px solid #dce5ef;border-radius:14px;background:#fff}
+.schedule-table{width:100%;border-collapse:collapse;min-width:760px;font-size:.88rem}
+.schedule-table th{background:#edf5fb;color:#52677d;text-align:left;font-size:.72rem;letter-spacing:.5px;padding:13px 12px;white-space:nowrap}
+.schedule-table td{padding:14px 12px;border-top:1px solid #edf1f5;white-space:nowrap}
+.schedule-table tr:hover td{background:#f8fbfe}.schedule-flight{font-weight:900;color:#0878d1}.schedule-route{font-weight:800}.schedule-gate{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:6px 9px;border-radius:8px;background:#eaf4ff;color:#075b9e;font-weight:900}
+.schedule-status{display:inline-block;border-radius:999px;padding:6px 10px;font-size:.72rem;font-weight:900;letter-spacing:.3px}.schedule-status.on-time{background:#e6f7ee;color:#087443}.schedule-status.departed{background:#fff2d8;color:#996000}.schedule-status.airborne{background:#e8f1ff;color:#1455a0}.schedule-status.landed{background:#eef1f5;color:#59697a}
+.schedule-legend{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0;color:#61758a;font-size:.78rem}.schedule-note{font-size:.78rem;color:#6c7d8e;line-height:1.5;margin-top:14px}
+@media(max-width:800px){.navlinks{gap:6px}.navlinks .menu-toggle{font-size:.72rem;padding:7px 9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#inicio"><span class="brand-mark">✈</span><span>DREAM <em>FLY DM</em></span></a><nav class="navlinks" aria-label="Accesos rápidos"><button class="menu-toggle" type="button" id="travelOpen">Viaja</button><button class="menu-toggle" type="button" id="lookupOpen">Gestionar reserva</button><button class="menu-toggle" type="button" id="dutyFreeOpen">Compras Duty Free</button><button class="menu-toggle" type="button" id="employeeOpen">Empleados</button><button class="menu-toggle" type="button" id="flightScheduleOpen">Horarios de vuelos</button><button class="menu-toggle" type="button" id="moreOpen">Más</button></nav></div></header>
+<section class="hero" id="inicio"><div class="wrap"><div class="eyebrow">Viaja económico. Viaja seguro.</div><h1>El mundo te espera.</h1><p>Descubre nuevos destinos con tarifas accesibles y una experiencia pensada para viajar con confianza. Tu seguridad es lo más importante.</p></div></section>
+<main class="wrap">
+<section class="panel" id="searchPanel"><h2>Busca tu próximo vuelo</h2><p class="sub">Selecciona tu ruta y fechas para consultar opciones disponibles.</p><form id="searchForm"><div class="formgrid">
+<div class="field"><label for="origin">ORIGEN</label><select id="origin"><option value="GUA">Ciudad de Guatemala · GUA</option><option value="SAL">San Salvador · SAL</option><option value="SJO">San José · SJO</option><option value="MEX">Ciudad de México · MEX</option></select></div>
+<div class="field"><label for="dest">DESTINO</label><select id="dest"><option value="CUN">Cancún · CUN</option><option value="MIA">Miami · MIA</option><option value="BOG">Bogotá · BOG</option><option value="LAX">Los Ángeles · LAX</option><option value="MAD">Madrid · MAD</option></select></div>
+<div class="field"><label for="depart">SALIDA</label><input type="date" id="depart" required></div>
+<div class="field"><label for="passengers">PASAJEROS</label><select id="passengers"><option value="1">1 pasajero</option><option value="2">2 pasajeros</option><option value="3">3 pasajeros</option><option value="4">4 pasajeros</option><option value="5">5 pasajeros</option><option value="6">6 pasajeros</option></select></div></div><div class="searchrow" style="margin-top:16px"><div class="field"><label for="trip">TIPO DE VIAJE</label><select id="trip"><option>Ida y vuelta</option><option>Solo ida</option></select></div><div class="field" id="returnField"><label for="returnDate">REGRESO</label><input type="date" id="returnDate"></div><button class="btn primary" type="submit">Buscar vuelos →</button></div></form></section>
+<section class="panel hidden" id="passengerPanel">
+ <h2>Datos de los pasajeros</h2>
+ <p class="sub">Antes de mostrarte los vuelos disponibles, registra el nombre y la edad de cada pasajero. El precio se calculará según la edad.</p>
+ <div id="passengerDetails" class="summary" style="margin-top:16px"></div>
+ <div class="payment-actions">
+  <button class="btn primary" type="button" id="passengerContinue">Continuar a vuelos disponibles →</button>
+  <button class="btn secondary" type="button" onclick="showOnly('searchPanel')">Modificar búsqueda</button>
+ </div>
+</section>
+<section class="panel hidden" id="flightsPanel"><h2>Vuelos disponibles</h2><p class="sub" id="flightCaption"></p><div class="flightlist" id="flightList"></div></section>
+<section class="panel hidden" id="faresPanel"><h2>Elige tu tarifa</h2><p class="sub" id="fareCaption"></p><div class="faregrid" id="fareGrid"></div></section>
+<section class="panel hidden" id="paymentPanel"><h2>Datos del pasajero y pago</h2><p class="sub">Completa los datos para continuar con tu itinerario.</p><div class="summary" id="paymentSummary"></div><form id="paymentForm"><div class="paymentgrid">
+<div class="field wide"><label for="email">CORREO ELECTRÓNICO</label><input id="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></div>
+<div class="field wide"><label for="cardName">NOMBRE EN LA TARJETA</label><input id="cardName" required placeholder="Nombre como aparece en la tarjeta"></div>
+<div class="field wide"><label for="cardNumber">NÚMERO DE TARJETA</label><input id="cardNumber" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="Ingrese un número de prueba" required></div>
+<div class="field"><label for="expiry">VENCIMIENTO</label><input id="expiry" placeholder="MM/AA" maxlength="5" required></div>
+<div class="field"><label for="cvv">CÓDIGO DE SEGURIDAD</label><input id="cvv" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="CVV" required></div>
+</div><div class="notice"><strong>Entorno de demostración:</strong> el pago se simula para que puedas probar el recorrido completo. No se realiza ningún cargo. Usa datos de prueba, nunca una tarjeta real. Los datos de tarjeta y el código de seguridad no se guardan ni se envían.</div><div class="payment-actions"><button class="btn primary" type="submit">Continuar al mapa de asientos →</button><button class="btn secondary" type="button" onclick="goBackToFares()">Volver a tarifas</button></div></form></section>
+<section class="panel hidden" id="seatsPanel"><h2>Selecciona tu asiento</h2><p class="sub">Elige un asiento disponible en el mapa de cabina.</p><div class="summary" id="seatSummary"></div><div class="seat-legs" id="seatLegTabs" aria-label="Tramos del viaje"></div><div class="seat-map-note">Selecciona un asiento para cada pasajero en cada tramo. Las filas 1 y 2 son preferenciales y tienen un cargo adicional de US$ 35.00 por asiento.</div><div class="seatlegend"><span><i class="legendbox" style="background:white;border:1px solid #9fb5c8"></i>Disponible</span><span><i class="legendbox" style="background:#0878d1"></i>Seleccionado</span><span><i class="legendbox" style="background:#fff1c9;border:1px solid #e3b64e"></i>Preferencial + US$ 35</span><span><i class="legendbox" style="background:#dbe3eb"></i>Ocupado</span></div><div class="seatmap"><div class="plane-label">FRENTE DE LA AERONAVE</div><div id="seatRows"></div><div class="summary" id="seatLegSummary" style="margin-top:16px"></div><div class="plane-label" style="margin-top:20px">PARTE POSTERIOR</div></div><div class="actions"><button class="btn primary" id="confirmSeat" disabled>Confirmar asientos →</button><button class="btn secondary" type="button" id="selectSeatsLater">Seleccionar más tarde</button><button class="btn secondary" onclick="goBackToPayment()">Volver</button></div></section>
+<section class="panel hidden" id="boardingPanel"><h2 id="boardingTitle">Tu pase de abordar</h2><p class="sub">Tu viaje está listo. Guarda tu código de reserva de 6 caracteres para consultarlo en cualquier momento desde este navegador.</p><div class="boarding" id="boardingPass"></div><div class="actions no-print"><button class="btn primary" onclick="window.print()">Imprimir pase</button><button class="btn secondary" onclick="downloadPass()">Descargar pase</button></div>
+<div class="invoice-sheet" id="ticketInvoice"></div>
+<div class="actions no-print invoice-actions"><button class="btn primary" type="button" onclick="downloadTicketInvoice()">Descargar factura</button><span class="muted">Al imprimir el pase, la factura aparecerá en una segunda hoja.</span></div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 DREAM FLY DM · Viaja, descubre y disfruta</div></footer>
+
+
+<div class="feature-modal" id="destinationsModal" role="dialog" aria-modal="true" aria-labelledby="destinationsTitle">
+  <div class="feature-modal-box"><div class="modal-heading"><h2 id="destinationsTitle">Viaja con DREAM FLY DM</h2><button class="modal-close" type="button" onclick="closeFeatureModal('destinationsModal')" aria-label="Cerrar">×</button></div>
+  <section class="destinations-section" id="destinos">
+ <div class="travel-intro">
+  <div class="travel-intro-copy">
+   <div class="eyebrow">VIAJAR DEBERÍA ESTAR AL ALCANCE DE TODOS</div>
+   <h2>Más destinos, más momentos para compartir.</h2>
+   <p>En DREAM FLY DM somos una aerolínea pensada para ayudarte a viajar de forma económica, cómoda y segura. Queremos acercarte a nuevos destinos sin perder de vista lo más importante: la seguridad de nuestros pasajeros.</p>
+  </div>
+  <div class="travel-family-photos" aria-label="Imágenes ilustrativas de familias disfrutando sus viajes">
+   <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=85" alt="Familia feliz disfrutando tiempo juntos durante sus vacaciones">
+   <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=85" alt="Familia viajando y creando recuerdos">
+  </div>
+ </div>
+ <div class="safety-note"><span style="font-size:1.5rem" aria-hidden="true">🛡️</span><span><strong>La seguridad es nuestra prioridad.</strong> Queremos que cada viaje comience con confianza y tranquilidad.</span></div>
+
+<div class="section-heading"><div><div class="eyebrow">INSPÍRATE A VIAJAR</div><h2>Destinos que te esperan</h2><p>Selecciona una imagen y descubre las tarifas disponibles.</p></div></div>
+<div class="destination-grid">
+<button class="destination-card" type="button" onclick="openDestination('CUN')"><img src="https://images.unsplash.com/photo-1510097467424-192d713fd8b2?auto=format&fit=crop&w=700&q=80" alt="Playa de Cancún"><span class="destination-info"><strong>Cancún</strong><span>México · CUN</span><em>VER TARIFAS →</em></span></button>
+<button class="destination-card" type="button" onclick="openDestination('MIA')"><img src="https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&w=700&q=80" alt="Miami"><span class="destination-info"><strong>Miami</strong><span>Estados Unidos · MIA</span><em>VER TARIFAS →</em></span></button>
+<button class="destination-card" type="button" onclick="openDestination('BOG')"><img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=700&q=80" alt="Bogotá"><span class="destination-info"><strong>Bogotá</strong><span>Colombia · BOG</span><em>VER TARIFAS →</em></span></button>
+<button class="destination-card" type="button" onclick="openDestination('LAX')"><img src="https://images.unsplash.com/photo-1534190760961-74e8c1c5acf1?auto=format&fit=crop&w=700&q=80" alt="Los Ángeles"><span class="destination-info"><strong>Los Ángeles</strong><span>Estados Unidos · LAX</span><em>VER TARIFAS →</em></span></button>
+<button class="destination-card" type="button" onclick="openDestination('MAD')"><img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=700&q=80" alt="Madrid"><span class="destination-info"><strong>Madrid</strong><span>España · MAD</span><em>VER TARIFAS →</em></span></button>
+</div>
+ <div style="display:flex;justify-content:center;margin:22px 0 8px">
+  <button class="btn primary" type="button" onclick="closeFeatureModal('destinationsModal');goToBooking()">Buscar mi vuelo →</button>
+ </div>
+</section>
+  </div>
+</div>
+<div class="feature-modal" id="lookupModal" role="dialog" aria-modal="true" aria-labelledby="lookupTitle">
+  <div class="feature-modal-box"><div class="modal-heading"><h2 id="lookupTitle">Gestionar reserva</h2><button class="modal-close" type="button" onclick="closeFeatureModal('lookupModal')" aria-label="Cerrar">×</button></div>
+  <section class="panel feature-panel" id="reservationLookup">
+<h2>Gestionar reserva</h2><p class="sub">Consulta tu reserva, completa el check-in y descarga nuevamente tu pase de abordar con el código alfanumérico de 6 caracteres.</p>
+<div class="searchrow"><div class="field"><label for="lookupCode">CÓDIGO DE RESERVA</label><input id="lookupCode" class="uppercase" maxlength="6" minlength="6" placeholder="Ej. A7K2P9" autocomplete="off"></div><button class="btn primary" type="button" id="lookupButton">Gestionar reserva</button></div>
+<div id="lookupResult" aria-live="polite"></div>
+</section>
+  </div>
+</div>
+<div class="feature-modal" id="dutyFreeModal" role="dialog" aria-modal="true" aria-labelledby="dutyFreeTitle">
+  <div class="feature-modal-box"><div class="modal-heading"><h2 id="dutyFreeTitle">Compras Duty Free</h2><button class="modal-close" type="button" onclick="closeFeatureModal('dutyFreeModal')" aria-label="Cerrar">×</button></div>
+  <section class="panel feature-panel" id="dutyFreePanel">
+<h2>Compras Duty Free</h2><p class="sub">Explora productos seleccionados para tu viaje. Agrega artículos y paga con el mismo flujo de pago demostrativo.</p><div class="notice"><strong>Entrega a bordo:</strong> tus compras serán colocadas en tu asiento al momento de abordar.</div>
+<div class="product-grid" id="productGrid">
+<article class="product-card"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22700%22%20height%3D%22520%22%20viewBox%3D%220%200%20700%20520%22%3E%3Crect%20width%3D%22700%22%20height%3D%22520%22%20fill%3D%22%23f5eee4%22/%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22255%22%20r%3D%22185%22%20fill%3D%22%23ead9c5%22/%3E%3Crect%20x%3D%22315%22%20y%3D%2278%22%20width%3D%2270%22%20height%3D%2286%22%20rx%3D%2212%22%20fill%3D%22%23263c2d%22/%3E%3Crect%20x%3D%22304%22%20y%3D%22145%22%20width%3D%2292%22%20height%3D%22270%22%20rx%3D%2228%22%20fill%3D%22%236f102b%22/%3E%3Crect%20x%3D%22315%22%20y%3D%22236%22%20width%3D%2270%22%20height%3D%22104%22%20fill%3D%22%23ead8ad%22/%3E%3Ctext%20x%3D%22350%22%20y%3D%22276%22%20font-size%3D%2218%22%20text-anchor%3D%22middle%22%20fill%3D%22%234a1720%22%3ERESERVA%3C/text%3E%3Ctext%20x%3D%22350%22%20y%3D%22301%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22%234a1720%22%3EVINO%20TINTO%3C/text%3E%3Ctext%20x%3D%22350%22%20y%3D%22470%22%20text-anchor%3D%22middle%22%20font-size%3D%2222%22%20fill%3D%22%235d2630%22%3EDREAM%20FLY%20DM%20%C2%B7%20DUTY%20FREE%3C/text%3E%3C/svg%3E'" alt="Botella de vino tinto reserva"><div class="product-info"><small>Vinos</small><h3>Vino tinto reserva</h3><p>Botella de 750 ml · Producto demostrativo.</p><div class="product-bottom"><span class="product-price">US$ 24.00</span><button class="btn primary" onclick="addToCart('wine-red')">Agregar</button></div></div></article>
+
+<article class="product-card"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80" alt="Loción"><div class="product-info"><small>Lociones</small><h3>Fragancia clásica</h3><p>Presentación de 100 ml · Producto demostrativo.</p><div class="product-bottom"><span class="product-price">US$ 68.00</span><button class="btn primary" onclick="addToCart('lotion-classic')">Agregar</button></div></div></article>
+<article class="product-card"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80" alt="Perfume"><div class="product-info"><small>Lociones</small><h3>Fragancia premium</h3><p>Presentación de 90 ml · Producto demostrativo.</p><div class="product-bottom"><span class="product-price">US$ 82.00</span><button class="btn primary" onclick="addToCart('lotion-premium')">Agregar</button></div></div></article>
+<article class="product-card"><img src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=700&q=80" alt="Videojuego"><div class="product-info"><small>Videojuegos</small><h3>Videojuego aventura</h3><p>Edición estándar · Producto demostrativo.</p><div class="product-bottom"><span class="product-price">US$ 59.00</span><button class="btn primary" onclick="addToCart('game-adventure')">Agregar</button></div></div></article>
+<article class="product-card"><img src="https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?auto=format&fit=crop&w=700&q=80" alt="Consola de videojuegos"><div class="product-info"><small>Videojuegos</small><h3>Control gamer</h3><p>Accesorio de videojuegos · Producto demostrativo.</p><div class="product-bottom"><span class="product-price">US$ 49.00</span><button class="btn primary" onclick="addToCart('game-controller')">Agregar</button></div></div></article>
+<article class="product-card"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=700&q=80" alt="Juego para Nintendo Switch"><div class="product-info"><small>Nintendo Switch</small><h3>Aventura Isla – Switch</h3><p>Juego de aventura · Edición demostrativa.</p><div class="product-bottom"><span class="product-price">US$ 64.00</span><button class="btn primary" onclick="addToCart('switch-adventure')">Agregar</button></div></div></article>
+
+
+</div>
+<div class="summary" style="margin-top:20px"><strong>Tu carrito</strong><div id="cartLines"><p class="muted">Todavía no has agregado productos.</p></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><strong>Total: <span id="cartTotal">US$ 0.00</span></strong><button class="btn primary" id="checkoutDutyFree">Continuar al pago</button></div></div>
+</section>
+<section class="panel hidden" id="dutyPaymentPanel">
+<h2>Pago de compras Duty Free</h2><p class="sub">Asocia tu compra a una reserva activa y completa el pago de demostración.</p>
+<div class="summary" id="dutyPaymentSummary"></div>
+<form id="dutyPaymentForm"><div class="paymentgrid">
+<div class="field"><label for="dutyBookingCode">CÓDIGO DE RESERVA</label><input id="dutyBookingCode" maxlength="6" minlength="6" class="uppercase" required placeholder="Ej. A7K2P9"></div>
+<div class="field"><label for="dutyCustomer">NOMBRE DEL TITULAR</label><input id="dutyCustomer" required placeholder="Nombre y apellido"></div>
+<div class="field wide"><label for="dutyCardName">NOMBRE EN LA TARJETA</label><input id="dutyCardName" required placeholder="Nombre como aparece en la tarjeta"></div>
+<div class="field wide"><label for="dutyCardNumber">NÚMERO DE TARJETA</label><input id="dutyCardNumber" inputmode="numeric" autocomplete="off" maxlength="23" required placeholder="Ingrese un número de prueba"></div>
+<div class="field"><label for="dutyExpiry">VENCIMIENTO</label><input id="dutyExpiry" maxlength="5" required placeholder="MM/AA"></div>
+<div class="field"><label for="dutyCvv">CÓDIGO DE SEGURIDAD</label><input id="dutyCvv" inputmode="numeric" maxlength="4" required placeholder="CVV"></div>
+</div><div class="notice"><strong>Pago de demostración:</strong> no se realiza ningún cargo real. Usa datos inventados de prueba. Los datos de tarjeta se eliminan al confirmar y no se almacenan.</div>
+<div class="payment-actions"><button class="btn primary" type="submit">Confirmar compra</button><button class="btn secondary" type="button" onclick="showDutyFree()">Volver al carrito</button></div></form>
+<div class="duty-invoice-result hidden" id="dutyInvoiceResult">
+ <div class="notice"><strong>¡Compra confirmada!</strong> Tu factura de demostración está lista.</div>
+ <div class="invoice-sheet" id="dutyInvoicePreview"></div>
+ <div class="payment-actions no-print"><button class="btn primary" type="button" onclick="downloadDutyInvoice()">Descargar factura</button><button class="btn secondary" type="button" onclick="showDutyFree()">Seguir comprando</button></div>
+</div>
+
+</section>
+  </div>
+</div>
+
+<div class="feature-modal" id="flightScheduleModal" role="dialog" aria-modal="true" aria-labelledby="flightScheduleTitle">
+ <div class="feature-modal-box">
+  <div class="modal-heading"><h2 id="flightScheduleTitle">Horarios de vuelos</h2><button class="modal-close" type="button" onclick="closeFeatureModal('flightScheduleModal')" aria-label="Cerrar">×</button></div>
+  <section class="schedule-panel">
+   <p class="sub">Consulta los vuelos programados para hoy desde el Aeropuerto Internacional La Aurora (GUA), con puertas asignadas para esta simulación.</p>
+   <div class="schedule-summary"><div><strong id="scheduleDate">Fecha de hoy</strong><small id="scheduleClock">Hora local</small></div><div><strong id="scheduleAirport">GUA · Ciudad de Guatemala</strong><small>Tablero demostrativo de salidas</small></div></div>
+   <div class="schedule-legend"><span><i class="schedule-status on-time">A TIEMPO</i></span><span><i class="schedule-status departed">DESPEGADO</i></span><span><i class="schedule-status airborne">EN VUELO</i></span><span><i class="schedule-status landed">ATERRIZADO</i></span></div>
+   <div class="schedule-table-wrap"><table class="schedule-table"><thead><tr><th>VUELO</th><th>DESTINO</th><th>SALIDA</th><th>LLEGADA</th><th>PUERTA</th><th>ESTADO</th></tr></thead><tbody id="flightScheduleRows"></tbody></table></div>
+   <p class="schedule-note">Las horas y estados se actualizan según el reloj local de tu dispositivo. Las puertas se asignan aleatoriamente y se mantienen estables durante el día. Este tablero es una simulación de DREAM FLY DM; no representa vuelos, puertas ni estados confirmados por el aeropuerto o una aerolínea real.</p>
+   <div class="actions"><button class="btn secondary" type="button" id="refreshFlightSchedule">Actualizar horarios</button><button class="btn primary" type="button" onclick="closeFeatureModal('flightScheduleModal')">Cerrar</button></div>
+  </section>
+ </div>
+</div>
+<div class="feature-modal" id="aboutAdsModal" role="dialog" aria-modal="true" aria-labelledby="aboutAdsTitle">
+ <div class="feature-modal-box about-ads-box">
+  <div class="modal-heading"><h2 id="aboutAdsTitle">Conoce DREAM FLY DM</h2><button class="modal-close" type="button" onclick="closeFeatureModal('aboutAdsModal')" aria-label="Cerrar">×</button></div>
+  <section class="about-block"><div class="eyebrow">SOBRE NOSOTROS</div><h2>Hacemos que cada viaje comience con ilusión.</h2>
+  <p><strong>¿Quiénes somos?</strong> DREAM FLY DM es una aerolínea creada para ofrecer viajes económicos y seguros. Buscamos que más personas puedan descubrir nuevos destinos con una experiencia sencilla, cercana y confiable. Nuestra prioridad es la seguridad de cada pasajero.</p></section>
+  <section class="promo-block"><div class="eyebrow">OFERTAS DUTY FREE</div><h2>Pequeños gustos, grandes viajes</h2>
+   <div class="promo-grid">
+    <article class="promo-card"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80" alt="Vino tinto"><div><small>SELECCIÓN DE VINOS</small><h3>Vino tinto reserva</h3><p>Un detalle especial para tu viaje.</p><strong>Desde US$ 24.00</strong></div></article>
+    <article class="promo-card"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80" alt="Fragancia"><div><small>FRAGANCIAS</small><h3>Tu aroma favorito</h3><p>Descubre nuestras fragancias seleccionadas.</p><strong>Desde US$ 68.00</strong></div></article>
+    <article class="promo-card"><img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=700&q=80" alt="Nintendo Switch"><div><small>GAMING</small><h3>Juegos para Nintendo Switch</h3><p>Lleva la diversión contigo.</p><strong>Desde US$ 64.00</strong></div></article>
+   </div><button class="btn primary" type="button" onclick="closeFeatureModal('aboutAdsModal');showDutyFree()">Ver tienda Duty Free</button>
+  </section>
+ </div>
+</div>
+<div class="employee-modal" id="employeeModal" role="dialog" aria-modal="true" aria-labelledby="employeeTitle"><div class="employee-box"><h2 id="employeeTitle">Portal de empleados</h2><p>Ingresa tu código de empleado para abrir AeroLingua & Airport Master.</p><form id="employeeForm"><div class="field"><label for="employeeCode">CÓDIGO DE EMPLEADO</label><input id="employeeCode" required maxlength="30" autocomplete="off" placeholder="Ingresa tu código"></div><div class="notice">Esta pantalla es una puerta de acceso demostrativa: el código se solicita aquí, pero no se valida contra una base de datos de empleados ni se envía al portal externo.</div><div class="employee-actions"><button class="btn primary" type="submit">Continuar a AeroLingua</button><button class="btn secondary" type="button" id="employeeCancel">Cancelar</button></div></form></div></div><div class="step-loading" id="stepLoadingScreen" aria-hidden="true" role="status" aria-live="polite">
+ <div class="loading-cloud cloud-one"></div><div class="loading-cloud cloud-two"></div>
+ <div class="loading-card"><div class="loading-route"><span class="route-dot"></span><span class="route-line"></span><span class="route-dot"></span><span class="loading-plane" aria-hidden="true">✈</span></div>
+ <strong>DREAM FLY DM</strong><p>Preparando tu próximo paso...</p><span class="loading-caption">Gracias por volar con nosotros</span></div>
+</div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const airports={GUA:{name:'Ciudad de Guatemala',code:'GUA'},SAL:{name:'San Salvador',code:'SAL'},SJO:{name:'San José',code:'SJO'},MEX:{name:'Ciudad de México',code:'MEX'},CUN:{name:'Cancún',code:'CUN'},MIA:{name:'Miami',code:'MIA'},BOG:{name:'Bogotá',code:'BOG'},LAX:{name:'Los Ángeles',code:'LAX'},MAD:{name:'Madrid',code:'MAD'}};
+const today=new Date();const iso=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);$('depart').min=iso;$('returnDate').min=iso;
+let booking={},selectedFlight=null,selectedFare=null,selectedSeats=[],boarding=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4200)}
+let stepLoadingToken=0;
+function showOnly(id){
+ const token=++stepLoadingToken;
+ const loader=$('stepLoadingScreen');
+ if(loader){loader.classList.add('show');loader.setAttribute('aria-hidden','false');}
+ window.setTimeout(()=>{
+  if(token!==stepLoadingToken)return;
+  ['searchPanel','passengerPanel','flightsPanel','faresPanel','paymentPanel','seatsPanel','boardingPanel'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+  if(loader){loader.classList.remove('show');loader.setAttribute('aria-hidden','true');}
+  const target=$(id);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+ },4500);
+}
+function setStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',Number(s.dataset.step)===n))}
+
+function money(n){return 'US$ '+Number(n).toFixed(2)}
+
+function passengerType(age){
+ const a=Number(age);
+ if(a<=2)return {type:'Infante / bebé',factor:0,label:'Sin costo'};
+ if(a>=4&&a<=12)return {type:'Niño',factor:.8,label:'20% de descuento'};
+ return {type:'Adulto',factor:1,label:'Tarifa regular'};
+}
+function renderPassengerFields(){
+ const count=Number($('passengers').value||1), box=$('passengerDetails');
+ box.innerHTML='<strong>Datos de pasajeros</strong><p class="muted">Ingresa el nombre completo y la edad de cada viajero. La tarifa se calcula automáticamente según la edad: bebés de 0 a 2 años sin costo; niños de 4 a 12 años con 20% de descuento; demás edades con tarifa regular.</p>'+
+ Array.from({length:count},(_,i)=>`<div class="paymentgrid" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="field"><label for="pname${i}">NOMBRE COMPLETO · PASAJERO ${i+1}</label><input id="pname${i}" required placeholder="Nombre y apellido"></div><div class="field"><label for="page${i}">EDAD</label><input id="page${i}" type="number" min="0" max="110" required placeholder="Edad en años" oninput="updatePassengerType(${i})"></div><div class="wide" id="ptype${i}" style="color:var(--blue);font-weight:800;font-size:.88rem">Tipo de pasajero: ingresa la edad</div></div>`).join('');
+}
+function updatePassengerType(i){
+ const age=$('page'+i).value,el=$('ptype'+i);
+ if(age===''){el.textContent='Tipo de pasajero: ingresa la edad';return}
+ const t=passengerType(age);el.textContent=`${t.type} · ${t.label}`;
+}
+function collectPassengers(){
+ const count=Number($('passengers').value||1),arr=[];
+ for(let i=0;i<count;i++){
+  const name=$('pname'+i)?.value.trim(),age=$('page'+i)?.value;
+  if(!name||age===''||age===undefined||Number(age)<0||Number(age)>110){toast('Completa el nombre y una edad válida para cada pasajero.');return null}
+  arr.push({name,age:Number(age),...passengerType(age)});
+ }
+ return arr;
+}
+function passengerFare(base,add,p){return (base+add)*p.factor}
+
+const RESERVATION_KEY='dreamFlyDM.activeReservations.v1';
+const DUTY_PRODUCTS={
+ 'wine-red':{name:'Vino tinto reserva',category:'Vinos',price:24},
+ 'lotion-classic':{name:'Fragancia clásica',category:'Lociones',price:68},
+ 'lotion-premium':{name:'Fragancia premium',category:'Lociones',price:82},
+ 'game-adventure':{name:'Videojuego aventura',category:'Videojuegos',price:59},
+ 'game-controller':{name:'Control gamer',category:'Videojuegos',price:49},
+ 'switch-adventure':{name:'Aventura Isla – Switch',category:'Nintendo Switch',price:64}
+};
+let dutyCart=[];
+function getReservations(){try{return JSON.parse(localStorage.getItem(RESERVATION_KEY)||'{}')}catch(e){return {}}}
+function saveReservations(data){localStorage.setItem(RESERVATION_KEY,JSON.stringify(data))}
+function createBookingCode(){
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';
+ do{code='';for(let i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)]}while(getReservations()[code]);
+ return code;
+}
+function saveActiveReservation(){
+ const db=getReservations();
+ const previous=db[booking.confirmation]||{};
+ const record={...previous,...booking,passengers:booking.passengerList?.length||booking.passengers,passengerList:booking.passengerList||[],flight:{...selectedFlight},fare:{...selectedFare},seats:booking.seats||[],seat:booking.seats?.[0]||booking.seat,seatAssignments:booking.seatAssignments||[],seatTotal:booking.seatTotal||0,status:'ACTIVA',createdAt:previous.createdAt||new Date().toISOString(),purchases:previous.purchases||[],checkIn:previous.checkIn||booking.checkIn};
+ db[booking.confirmation]=record;saveReservations(db);
+}
+function reservationMarkup(r){
+ const p=(r.purchases||[]);
+ return `<div class="result-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>RESERVA ${r.confirmation}</strong><strong style="color:#087f63">${r.status||'ACTIVA'}</strong></div>
+ <div class="result-grid">
+ <div><small>PASAJEROS</small><strong>${(r.passengerList||[]).map(x=>escapeHTML(x.name)+' ('+x.age+' años)').join('<br>')||escapeHTML((r.firstName||'')+' '+(r.lastName||''))}</strong></div>
+ <div><small>RUTA</small><strong>${r.from} → ${r.to}</strong></div>
+ <div><small>FECHA DE SALIDA</small><strong>${r.depart}</strong></div>
+ <div><small>VUELO</small><strong>${r.flight?.number||''}</strong></div>
+ <div><small>ASIENTOS POR TRAMO</small><strong>${(r.seatAssignments||[]).map((x,i)=>'Tramo '+(i+1)+' ('+x.from+' → '+x.to+'): '+(x.seats||[]).join(', ')).join('<br>')||((r.seats||[r.seat]).filter(Boolean).join(', ')||'Pendiente')}</strong></div><div><small>CARGOS POR ASIENTOS</small><strong>${money(r.seatTotal||0)}</strong></div>
+ <div><small>TARIFA</small><strong>${r.fare?.name||''}</strong></div>
+ <div><small>PASAJEROS</small><strong>${r.passengers||1}</strong></div>
+ <div><small>TOTAL DEL VUELO</small><strong>${money(r.fare?.price||0)}</strong></div>
+ <div><small>EQUIPAJE</small><strong>${(r.fare?.bags||[]).join(', ')}</strong></div></div>
+ <div class="checkin-box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><strong>Check-in</strong>${r.checkIn?.completedAt?'<span class="checkin-state">CHECK-IN COMPLETADO</span>':''}</div><p class="muted">Registra los datos de viaje y del pasaporte. Puedes escanear la zona de lectura del pasaporte (MRZ) con la cámara o cargar una fotografía.</p><div class="actions"><button class="btn secondary" type="button" onclick="startCheckIn('${escapeHTML(r.confirmation)}')">${r.checkIn?.completedAt?'Consultar datos de check-in':'Continuar check-in →'}</button>${r.checkIn?.completedAt?`<button class="btn primary" type="button" onclick="resumeSeatSelection('${escapeHTML(r.confirmation)}')">Seleccionar asientos →</button>`:''}</div><div id="checkInPanel"></div></div>
+ <div class="actions" style="margin-top:12px"><button class="btn primary" type="button" onclick="downloadSavedPass('${escapeHTML(r.confirmation)}')">Descargar pase de abordar nuevamente</button></div>
+ <div style="margin-top:15px"><strong>Facturas Duty Free asociadas</strong>${p.length?p.map((x,i)=>`<div class="cart-line"><span><strong>${escapeHTML(x.invoiceNumber||('Factura '+(i+1)))}</strong><br>${escapeHTML((x.items||[]).map(it=>it.name+' × '+it.quantity).join(', '))}<br><small>Fecha: ${new Date(x.createdAt||Date.now()).toLocaleDateString('es-GT')} · Total: ${money(x.total)} · IVA: US$ 0.00</small></span><button class="btn secondary" type="button" onclick="downloadSavedDutyInvoice('${r.confirmation}',${i})">Descargar factura actualizada</button></div>`).join(''):'<p class="muted">No hay compras asociadas a esta reserva.</p>'}</div></div>`;
+}
+
+function downloadSavedDutyInvoice(code,index){
+ const reservation=getReservations()[String(code||'').toUpperCase()];
+ const purchase=reservation?.purchases?.[index];
+ if(!reservation||!purchase){toast('No se encontró la factura de esta compra.');return}
+ const items=(purchase.items||[]).map(it=>({description:it.name,quantity:it.quantity||1,unitPrice:it.unitPrice||0}));
+ const body=invoiceHtml({number:purchase.invoiceNumber||('DF-DUTY-'+code+'-'+(index+1)),customer:purchase.customer,reference:code,date:new Date(purchase.createdAt||Date.now()).toLocaleDateString('es-GT'),label:'Compra Duty Free',items,total:purchase.total||0,taxFree:true});
+ downloadHtmlDocument('Factura_Duty_Free_'+code+'_'+(index+1)+'.html','Factura Duty Free DREAM FLY DM',body);
+}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function lookupReservation(){
+ const code=$('lookupCode').value.trim().toUpperCase();
+ $('lookupCode').value=code;
+ if(!/^[A-Z0-9]{6}$/.test(code)){ $('lookupResult').innerHTML='<p class="notice">Ingresa un código alfanumérico de exactamente 6 caracteres.</p>';return}
+ const record=getReservations()[code];
+ $('lookupResult').innerHTML=record?reservationMarkup(record):'<p class="notice">No encontramos una reserva activa con ese código en este navegador.</p>';
+}
+$('lookupButton').addEventListener('click',lookupReservation);
+$('lookupCode').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)});
+
+let activeCheckInCode='';
+function startCheckIn(code){
+ const reservation=getReservations()[String(code||'').toUpperCase()];
+ if(!reservation){toast('No se encontró la reserva.');return}
+ activeCheckInCode=reservation.confirmation;
+ const panel=$('checkInPanel');
+ const people=reservation.passengerList||[{name:(reservation.firstName||'')+' '+(reservation.lastName||''),age:'',type:'Adulto'}];
+ const current=reservation.checkIn?.passengers||[];
+ const passengerOptions=people.map((person,i)=>`<option value="${i}">${escapeHTML(person.name||'Pasajero '+(i+1))}</option>`).join('');
+ panel.innerHTML=`<div class="checkin-passenger-intro"><strong>Datos de ${people.length} pasajero(s)</strong><p class="muted">Completa la información de cada pasajero. Todos los formularios aparecen según la cantidad de personas de esta reserva.</p></div>
+ <div class="scan-panel"><strong>📷 Escanear pasaporte</strong><p class="muted">Puedes cargar una fotografía para completar los datos del pasajero seleccionado. También puedes escribirlos manualmente.</p><label for="ciPassenger">PASAJERO PARA ESCANEAR</label><select id="ciPassenger">${passengerOptions}</select><input id="passportImage" type="file" accept="image/*" capture="environment" style="display:block;margin-top:10px"><div class="scan-status" id="passportScanStatus">La imagen se procesará en este navegador. Revisa los datos detectados antes de guardar.</div><button class="btn secondary" type="button" id="scanPassportButton" style="margin-top:10px">Leer pasaporte</button></div>
+ <div class="checkin-passenger-list">${people.map((person,i)=>{const saved=current[i]||{};return `<fieldset class="checkin-passenger-card"><legend>Pasajero ${i+1} · ${escapeHTML(person.type||'Viajero')}</legend><div class="muted" style="margin-bottom:10px">${escapeHTML(person.name||'Pasajero '+(i+1))}</div><div class="checkin-grid">
+ <div class="field wide"><label for="ciFullName${i}">NOMBRE COMPLETO</label><input id="ciFullName${i}" autocomplete="name" value="${escapeHTML(saved.fullName||person.name||'')}"></div>
+ <div class="field"><label for="ciPassport${i}">NÚMERO DE PASAPORTE</label><input id="ciPassport${i}" autocomplete="off" value="${escapeHTML(saved.passportNumber||'')}"></div>
+ <div class="field"><label for="ciNationality${i}">NACIONALIDAD (CÓDIGO/PAÍS)</label><input id="ciNationality${i}" placeholder="Ej. GTM / Guatemalteca" value="${escapeHTML(saved.nationality||'')}"></div>
+ <div class="field"><label for="ciBirth${i}">FECHA DE NACIMIENTO</label><input id="ciBirth${i}" type="date" value="${escapeHTML(saved.birthDate||'')}"></div>
+ <div class="field"><label for="ciExpiry${i}">VENCIMIENTO DEL PASAPORTE</label><input id="ciExpiry${i}" type="date" value="${escapeHTML(saved.expiryDate||'')}"></div>
+ <div class="field"><label for="ciSex${i}">SEXO (SEGÚN PASAPORTE)</label><select id="ciSex${i}"><option value="">Seleccionar</option><option value="M" ${saved.sex==='M'?'selected':''}>M</option><option value="F" ${saved.sex==='F'?'selected':''}>F</option><option value="X" ${saved.sex==='X'?'selected':''}>X</option></select></div>
+ </div></fieldset>`}).join('')}</div>
+ <div class="notice">Privacidad: la lectura OCR se ejecuta localmente en este navegador usando Tesseract.js. No se envía la fotografía a DREAM FLY DM ni se valida la autenticidad del documento. Verifica cada dato antes de guardar.</div>
+ <div class="checkin-actions"><button class="btn primary" type="button" id="saveCheckIn">Guardar datos y completar check-in</button><button class="btn secondary" type="button" id="closeCheckIn">Cerrar</button></div>`;
+ $('scanPassportButton').addEventListener('click',scanPassportImage);
+ $('saveCheckIn').addEventListener('click',saveCheckIn);
+ $('closeCheckIn').addEventListener('click',()=>{panel.innerHTML='';activeCheckInCode=''});
+}
+
+function parseMrzDate(raw,kind){
+ if(!/^\d{6}$/.test(raw||''))return '';
+ const yy=Number(raw.slice(0,2)),mm=raw.slice(2,4),dd=raw.slice(4,6);
+ let year;
+ if(kind==='birth'){const now=new Date().getFullYear()%100;year=yy>now?1900+yy:2000+yy}
+ else{const now=new Date().getFullYear()%100;year=yy<now?2000+yy:1900+yy}
+ return `${year}-${mm}-${dd}`;
+}
+function parsePassportMrz(text){
+ const lines=String(text||'').toUpperCase().split(/\r?\n/).map(x=>x.replace(/[^A-Z0-9<]/g,'')).filter(x=>x.length>=30);
+ let l1=lines.find(x=>x.startsWith('P<')),l2=lines.find(x=>/^[A-Z0-9<]{40,}$/.test(x)&&!x.startsWith('P<'));
+ if(!l1||!l2)return null;
+ l1=(l1+'<'.repeat(44)).slice(0,44);l2=(l2+'<'.repeat(44)).slice(0,44);
+ const names=l1.slice(5).split('<<'),surname=(names[0]||'').replace(/</g,' ').trim(),given=(names[1]||'').replace(/</g,' ').trim();
+ return {fullName:(given+' '+surname).trim(),passportNumber:l2.slice(0,9).replace(/</g,''),nationality:l2.slice(10,13).replace(/</g,''),birthDate:parseMrzDate(l2.slice(13,19),'birth'),sex:l2.slice(20,21)==='<'?'':l2.slice(20,21),expiryDate:parseMrzDate(l2.slice(21,27),'expiry')};
+}
+async function scanPassportImage(){
+ const file=$('passportImage')?.files?.[0],status=$('passportScanStatus');
+ if(!file){status.textContent='Primero toma una fotografía o selecciona una imagen del pasaporte.';return}
+ status.textContent='Preparando lector OCR…';
+ try{
+  if(!window.Tesseract){
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    script.onload=resolve;script.onerror=()=>reject(new Error('No se pudo cargar el lector OCR. Revisa tu conexión a internet.'));
+    document.head.appendChild(script);
+   });
+  }
+  status.textContent='Leyendo la zona MRZ. Esto puede tardar unos segundos…';
+  const result=await Tesseract.recognize(file,'eng');
+  const parsed=parsePassportMrz(result.data.text);
+  if(!parsed){status.textContent='No se detectaron las dos líneas MRZ. Intenta otra fotografía, con buena luz, sin reflejos y mostrando toda la franja inferior. También puedes ingresar los datos manualmente.';return}
+  const idx=Number($('ciPassenger').value||0);
+  $('ciFullName'+idx).value=parsed.fullName||$('ciFullName'+idx).value;
+  $('ciPassport'+idx).value=parsed.passportNumber||'';
+  $('ciNationality'+idx).value=parsed.nationality||'';
+  $('ciBirth'+idx).value=parsed.birthDate||'';
+  $('ciExpiry'+idx).value=parsed.expiryDate||'';
+  $('ciSex'+idx).value=['M','F','X'].includes(parsed.sex)?parsed.sex:'';
+  status.textContent='Lectura terminada. Revisa cuidadosamente todos los campos; el OCR puede cometer errores.';
+ }catch(err){status.textContent='No fue posible leer la imagen: '+err.message+'. Puedes completar los datos manualmente.'}
+}
+function saveCheckIn(){
+ const code=activeCheckInCode,db=getReservations(),r=db[code];
+ if(!r){toast('No se encontró la reserva para guardar el check-in.');return}
+ const people=r.passengerList||[{name:(r.firstName||'')+' '+(r.lastName||''),type:'Adulto'}];
+ const entries=r.checkIn?.passengers||[];
+ for(let idx=0;idx<people.length;idx++){
+  const fullName=$('ciFullName'+idx)?.value.trim()||'',passportNumber=$('ciPassport'+idx)?.value.trim()||'';
+  if(!fullName||!passportNumber){toast('Completa el nombre y número de pasaporte del pasajero '+(idx+1)+'.');$('ciFullName'+idx)?.focus();return}
+  entries[idx]={fullName,passportNumber,nationality:$('ciNationality'+idx)?.value.trim()||'',birthDate:$('ciBirth'+idx)?.value||'',expiryDate:$('ciExpiry'+idx)?.value||'',sex:$('ciSex'+idx)?.value||'',updatedAt:new Date().toISOString()};
+ }
+ const completed=people.length>0&&people.every((_,i)=>entries[i]?.fullName&&entries[i]?.passportNumber);
+ r.checkIn={passengers:entries,completedAt:completed?(r.checkIn?.completedAt||new Date().toISOString()):null,status:completed?'COMPLETADO':'EN PROCESO'};
+ db[code]=r;saveReservations(db);
+ $('lookupResult').innerHTML=reservationMarkup(r);
+ toast('Datos de todos los pasajeros guardados. Check-in completado. Ahora puedes seleccionar los asientos.');
+}
+
+function openDestination(code){
+ $('origin').value='GUA';$('dest').value=code;
+ const d=new Date();d.setDate(d.getDate()+14);
+ $('depart').value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ $('returnDate').value='';$('trip').value='Solo ida';$('trip').dispatchEvent(new Event('change'));
+ $('passengers').value='1';
+ $('searchForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+}
+function addToCart(id){const p=DUTY_PRODUCTS[id];if(!p)return;const existing=dutyCart.find(x=>x.id===id);if(existing)existing.quantity++;else dutyCart.push({...p,id,quantity:1});renderCart();toast(p.name+' agregado al carrito.')}
+function renderCart(){
+ const lines=$('cartLines');if(!dutyCart.length){lines.innerHTML='<p class="muted">Todavía no has agregado productos.</p>';$('cartTotal').textContent=money(0);return}
+ lines.innerHTML=dutyCart.map(p=>`<div class="cart-line"><span>${escapeHTML(p.name)} × ${p.quantity}</span><span><strong>${money(p.price*p.quantity)}</strong> <button type="button" onclick="removeFromCart('${p.id}')">Quitar</button></span></div>`).join('');
+ $('cartTotal').textContent=money(dutyCart.reduce((s,p)=>s+p.price*p.quantity,0));
+}
+function removeFromCart(id){dutyCart=dutyCart.filter(p=>p.id!==id);renderCart()}
+function showLookup(){$('lookupModal').classList.add('show')}
+function showDutyFree(){$('dutyPaymentPanel').classList.add('hidden');$('dutyFreePanel').classList.remove('hidden');$('dutyFreeModal').classList.add('show');if($('dutyInvoiceResult')){$('dutyInvoiceResult').classList.add('hidden');$('dutyPaymentForm').classList.remove('hidden')}}
+$('checkoutDutyFree').addEventListener('click',()=>{
+ if(!dutyCart.length){toast('Agrega al menos un producto al carrito.');return}
+ const total=dutyCart.reduce((s,p)=>s+p.price*p.quantity,0);
+ $('dutyPaymentSummary').innerHTML='<strong>Resumen de compra</strong><br>'+dutyCart.map(p=>escapeHTML(p.name)+' × '+p.quantity).join('<br>')+'<br><strong>Total: '+money(total)+'</strong>';
+ $('dutyPaymentPanel').classList.remove('hidden');$('dutyFreePanel').classList.add('hidden');$('dutyPaymentPanel').scrollIntoView({behavior:'smooth'});
+});
+function formatCardField(id){$(id).addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,19);e.target.value=v.replace(/(.{4})/g,'$1 ').trim()})}
+function formatExpiryField(id){$(id).addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v})}
+formatCardField('dutyCardNumber');formatExpiryField('dutyExpiry');
+$('dutyBookingCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6));
+$('dutyPaymentForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const code=$('dutyBookingCode').value.trim().toUpperCase(),db=getReservations(),reservation=db[code];
+ if(!/^[A-Z0-9]{6}$/.test(code)||!reservation){toast('Ingresa un código de reserva activa de 6 caracteres.');return}
+ const digits=$('dutyCardNumber').value.replace(/\D/g,'');
+ if(digits.length<12||digits.length>19){toast('Para esta demostración usa entre 12 y 19 dígitos de prueba.');return}
+ if(!/^\d{2}\/\d{2}$/.test($('dutyExpiry').value)||! /^\d{3,4}$/.test($('dutyCvv').value)){toast('Revisa vencimiento y código de seguridad.');return}
+ const total=dutyCart.reduce((s,p)=>s+p.price*p.quantity,0);
+ const items=dutyCart.map(p=>({name:p.name,category:p.category,quantity:p.quantity,unitPrice:p.price}));
+ const purchase={items,total,customer:$('dutyCustomer').value.trim(),createdAt:new Date().toISOString(),status:'PAGO SIMULADO',invoiceNumber:'DF-DUTY-'+code+'-'+String((reservation.purchases||[]).length+1).padStart(3,'0')};
+ reservation.purchases=reservation.purchases||[];reservation.purchases.push(purchase);db[code]=reservation;saveReservations(db);
+ $('dutyInvoicePreview').innerHTML=invoiceHtml({number:purchase.invoiceNumber,customer:purchase.customer,reference:code,date:new Date().toLocaleDateString('es-GT'),label:'Compra Duty Free',items:items.map(i=>({description:i.name,quantity:i.quantity,unitPrice:i.unitPrice})),total,taxFree:true});
+ ['dutyCardNumber','dutyCvv','dutyExpiry','dutyCardName'].forEach(id=>$(id).value='');
+ dutyCart=[];renderCart();$('dutyPaymentForm').reset();$('dutyPaymentForm').classList.add('hidden');$('dutyInvoiceResult').classList.remove('hidden');
+ $('dutyPaymentSummary').innerHTML='<strong>Compra confirmada</strong><br>Reserva '+code+' · Total '+money(total);
+ toast('Compra ficticia asociada a la reserva '+code+'. Descarga tu factura.');
+});
+function closeFeatureModal(id){$(id).classList.remove('show')}
+const demoFlightSchedule=[
+ {number:'DF 101',to:'San Salvador (SAL)',departure:'05:40',duration:45},
+ {number:'DF 205',to:'San José (SJO)',departure:'07:25',duration:85},
+ {number:'DF 318',to:'Cancún (CUN)',departure:'09:15',duration:105},
+ {number:'DF 422',to:'Ciudad de México (MEX)',departure:'11:35',duration:135},
+ {number:'DF 506',to:'Bogotá (BOG)',departure:'13:50',duration:190},
+ {number:'DF 614',to:'Miami (MIA)',departure:'16:10',duration:165},
+ {number:'DF 728',to:'Los Ángeles (LAX)',departure:'18:25',duration:300},
+ {number:'DF 830',to:'Madrid (MAD)',departure:'21:10',duration:660}
+];
+function scheduleGateForDay(dateKey,index){let seed=0;for(const ch of dateKey+'-'+index)seed=(seed*31+ch.charCodeAt(0))>>>0;return 'PUERTA '+(1+(seed%19))}
+function renderFlightSchedule(){
+ const now=new Date(),dateKey=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ $('scheduleDate').textContent=now.toLocaleDateString('es-GT',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+ $('scheduleClock').textContent='Hora local: '+now.toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ const current=now.getHours()*60+now.getMinutes();
+ $('flightScheduleRows').innerHTML=demoFlightSchedule.map((f,i)=>{
+  const [h,m]=f.departure.split(':').map(Number),dep=h*60+m,arr=dep+f.duration,arrText=String(Math.floor(arr/60)%24).padStart(2,'0')+':'+String(arr%60).padStart(2,'0');
+  let status,cls;
+  if(current<dep){status='A TIEMPO';cls='on-time'}
+  else if(current< arr){status='DESPEGADO';cls='departed'}
+  else {status='ATERRIZADO';cls='landed'}
+  return `<tr><td class="schedule-flight">${f.number}</td><td class="schedule-route">${f.to}</td><td>${f.departure}</td><td>${arrText}</td><td><span class="schedule-gate">${scheduleGateForDay(dateKey,i)}</span></td><td><span class="schedule-status ${cls}">${status}</span></td></tr>`;
+ }).join('');
+}
+function openFlightSchedule(){
+ const loader=$('stepLoadingScreen');
+ if(loader){loader.classList.add('show');loader.setAttribute('aria-hidden','false')}
+ window.setTimeout(()=>{if(loader){loader.classList.remove('show');loader.setAttribute('aria-hidden','true')}renderFlightSchedule();$('flightScheduleModal').classList.add('show')},4500);
+}
+function goToBooking(){closeFeatureModal('destinationsModal');closeFeatureModal('lookupModal');closeFeatureModal('dutyFreeModal');showOnly('searchPanel');$('searchPanel').scrollIntoView({behavior:'smooth'})}
+$('travelOpen').addEventListener('click',()=>$('destinationsModal').classList.add('show'));
+$('lookupOpen').addEventListener('click',showLookup);
+$('dutyFreeOpen').addEventListener('click',showDutyFree);
+['destinationsModal','lookupModal','dutyFreeModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeFeatureModal(id)}));
+$('moreOpen').addEventListener('click',()=>$('aboutAdsModal').classList.add('show'));
+$('flightScheduleOpen').addEventListener('click',openFlightSchedule);
+$('refreshFlightSchedule').addEventListener('click',renderFlightSchedule);
+$('flightScheduleModal').addEventListener('click',e=>{if(e.target.id==='flightScheduleModal')closeFeatureModal('flightScheduleModal')});
+window.setInterval(()=>{if($('flightScheduleModal').classList.contains('show'))renderFlightSchedule()},30000);
+$('employeeOpen').addEventListener('click',e=>{e.preventDefault();$('employeeModal').classList.add('show');$('employeeCode').focus()});
+$('employeeCancel').addEventListener('click',()=>$('employeeModal').classList.remove('show'));
+$('employeeModal').addEventListener('click',e=>{if(e.target.id==='employeeModal')$('employeeModal').classList.remove('show')});
+$('employeeForm').addEventListener('submit',e=>{
+ e.preventDefault();const code=$('employeeCode').value.trim();
+ if(!code){toast('Ingresa tu código de empleado.');return}
+ $('employeeModal').classList.remove('show');
+ window.open('https://diegoojos19-jpg.github.io/Aerolingua-voI.HTML/','_blank','noopener');
+});
+
+$('trip').addEventListener('change',()=> $('returnField').classList.toggle('hidden',$('trip').value==='Solo ida'));
+$('depart').addEventListener('change',()=>{$('returnDate').min=$('depart').value});
+function showAvailableFlights(){
+ const from=booking.from,to=booking.to;
+ const base=({CUN:185,MIA:245,BOG:275,LAX:390,MAD:620}[to]||220)+({GUA:0,SAL:25,SJO:35,MEX:40}[from]||0);
+ $('flightCaption').textContent=airports[from].name+' ('+from+') → '+airports[to].name+' ('+to+') · '+booking.depart+' · '+booking.passengers+' pasajero(s)';
+ let options;
+ if(to==='MAD'){
+  options=[
+   {time:['07:10','22:35'],number:'DF 810',duration:'15 h 25 min',stop:'Escala en San Salvador (SAL)',kind:'1 escala',price:base-70,route:'Vía San Salvador'},
+   {time:['09:20','23:50'],number:'DF 824',duration:'16 h 30 min',stop:'Escala en Bogotá, Colombia (BOG)',kind:'1 escala',price:base-120,route:'Vía Bogotá'},
+   {time:['18:40','12:20 +1'],number:'DF 900',duration:'10 h 40 min',stop:'Sin escalas · vuelo directo',kind:'Directo',price:base+230,route:'Vuelo directo'}
+  ];
+ }else{
+  const hubs={
+   CUN:{code:'MEX',name:'Ciudad de México',times:['06:20','11:10'],arrival:'12:35',duration:'6 h 15 min'},
+   MIA:{code:'SAL',name:'San Salvador',times:['07:15','13:20'],arrival:'17:05',duration:'8 h 50 min'},
+   BOG:{code:'SAL',name:'San Salvador',times:['08:10','12:45'],arrival:'16:20',duration:'7 h 10 min'},
+   LAX:{code:'MEX',name:'Ciudad de México',times:['06:40','12:10'],arrival:'15:05',duration:'9 h 25 min'}
+  };
+  const hub=hubs[to]||{code:'SAL',name:'San Salvador',times:['07:00','12:00'],arrival:'15:10',duration:'7 h 30 min'};
+  const directTimes=to==='LAX'?['17:10','20:20']:to==='MIA'?['17:10','21:05']:to==='BOG'?['17:10','21:00']:['17:10','20:00'];
+  const directDuration=to==='LAX'?'5 h 10 min':to==='MIA'?'3 h 00 min':to==='BOG'?'3 h 20 min':'2 h 05 min';
+  options=[
+   {time:hub.times.concat([hub.arrival]),number:'DF 214',duration:hub.duration,stop:`Escala en ${hub.name} (${hub.code})`,kind:'1 escala',price:base-35,route:`Vía ${hub.name}`},
+   {time:directTimes,number:'DF 328',duration:directDuration,stop:'Sin escalas · vuelo directo',kind:'Directo',price:base+100,route:'Vuelo directo'}
+  ];
+ }
+ $('flightList').innerHTML=options.map((o,i)=>`<article class="flight"><div><div class="airline">Dream Fly DM</div><small>${o.number} · ${o.kind}</small></div><div class="route"><div><strong>${o.time[0]}</strong><small style="display:block">${from}</small></div><div class="line"></div><div><strong>${o.time.length===3?o.time[1]+' · '+(o.stop.match(/\(([^)]+)\)/)||[])[1]:''}</strong><small style="display:block">${o.time.length===3?'Escala':''}</small></div><div class="line"></div><div><strong>${o.time.length===3?o.time[2]:o.time[1]}</strong><small style="display:block">${to}</small></div></div><div><strong>${o.duration}</strong><small style="display:block">${o.stop}</small></div><div><div class="price">${money(o.price)}</div><small>por pasajero</small><button class="btn primary full" style="margin-top:9px" onclick="chooseFlight(${i},${o.price},'${o.time[0]}','${o.time[1]}','${o.number}','${o.route}','${o.stop}')">Seleccionar</button></div></article>`).join('');
+ showOnly('flightsPanel');setStep(2);$('flightsPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('searchForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const from=$('origin').value,to=$('dest').value;
+ if(from===to){toast('Selecciona un destino diferente al origen.');return}
+ if($('trip').value==='Ida y vuelta'&&$('returnDate').value&&$('returnDate').value<$('depart').value){toast('La fecha de regreso debe ser posterior a la salida.');return}
+ booking={from,to,depart:$('depart').value,returnDate:$('trip').value==='Solo ida'?'':$('returnDate').value,passengers:Number($('passengers').value),trip:$('trip').value};
+ $('passengers').addEventListener('change',renderPassengerFields);
+ renderPassengerFields();
+ showOnly('passengerPanel');
+ setStep(1);
+ $('passengerPanel').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('passengerContinue').addEventListener('click',()=>{
+ const passengerList=collectPassengers();
+ if(!passengerList)return;
+ booking.passengerList=passengerList;
+ booking.passengers=passengerList.length;
+ showAvailableFlights();
+});
+function chooseFlight(i,price,dep,arr,number,route,stop){selectedFlight={index:i,price,dep,arr,number,route,stop};$('fareCaption').textContent='Vuelo '+number+' · '+route+' · '+dep+' – '+arr+' · '+booking.passengers+' pasajero(s). Selecciona una tarifa para continuar.';
+const fares=[{name:'Básica',add:0,desc:['1 artículo personal (mochila)'],label:'Ideal para viajar ligero'},{name:'Clásica',add:42,desc:['1 artículo personal (mochila)','1 equipaje de mano (carry-on)'],label:'Más comodidad'},{name:'Plus',add:89,desc:['Cambios sin costo','1 artículo personal (bolso o mochila)','1 equipaje de mano (carry-on)','1 maleta documentada de 25 kg'],label:'Más flexibilidad'}];
+$('fareGrid').innerHTML=fares.map((f,j)=>`<article class="fare" id="fare${j}">${j===2?'<span class="recommended">MÁXIMA FLEXIBILIDAD</span>':''}<h3>${f.name}</h3><div class="price">${money(booking.passengerList.reduce((sum,p)=>sum+passengerFare(price,f.add,p),0))}</div><small style="color:#718096">Total estimado · ${booking.passengers} pasajero(s)</small><p style="margin:0;color:#60748a">${f.label}</p><ul>${f.desc.map(x=>'<li>'+x+'</li>').join('')}</ul><button class="btn primary" onclick="chooseFare(${j})">Elegir tarifa ${f.name}</button></article>`).join('');
+showOnly('faresPanel');setStep(3);$('faresPanel').scrollIntoView({behavior:'smooth'});
+}
+function chooseFare(j){const add=[0,42,89][j],names=['Básica','Clásica','Plus'],bags=[['1 artículo personal (mochila)'],['Mochila','Carry-on'],['Bolso o mochila','Carry-on','Maleta documentada de 25 kg']];const passengerPrices=booking.passengerList.map(p=>({name:p.name,price:passengerFare(selectedFlight.price,add,p),type:p.type}));selectedFare={index:j,name:names[j],price:passengerPrices.reduce((s,p)=>s+p.price,0),passengerPrices,bags:bags[j],changes:j===2?'Cambios sin costo':'Cambios sujetos a cargo y diferencia tarifaria'};const total=money(selectedFare.price);
+$('paymentSummary').innerHTML=`<strong>Resumen del viaje</strong><br>${airports[booking.from].name} (${booking.from}) → ${airports[booking.to].name} (${booking.to})<br>Vuelo ${selectedFlight.number} · ${selectedFlight.route||'Vuelo directo'} · ${booking.depart} · Tarifa ${selectedFare.name}<br>Pasajeros: ${booking.passengers}<br>${selectedFare.passengerPrices.map(p=>escapeHTML(p.name)+' · '+p.type+': '+money(p.price)).join('<br>')}<br><strong>Total: ${total}</strong>`;
+showOnly('paymentPanel');setStep(4);$('paymentPanel').scrollIntoView({behavior:'smooth'});
+}
+function goBackToFares(){showOnly('faresPanel');setStep(3)}
+function goBackToPayment(){showOnly('paymentPanel');setStep(4)}
+$('cardNumber').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,19);e.target.value=v.replace(/(.{4})/g,'$1 ').trim()});
+$('expiry').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v});
+$('paymentForm').addEventListener('submit',e=>{e.preventDefault();const digits=$('cardNumber').value.replace(/\D/g,'');if(digits.length<12||digits.length>19){toast('Para esta demostración ingresa entre 12 y 19 dígitos en la tarjeta de prueba.');return}if(!/^\d{2}\/\d{2}$/.test($('expiry').value)){toast('Ingresa el vencimiento en formato MM/AA.');return}if(!/^\d{3,4}$/.test($('cvv').value)){toast('Ingresa un código de seguridad de 3 o 4 dígitos.');return}
+booking.email=$('email').value.trim();booking.cardName=$('cardName').value.trim();booking.confirmation=createBookingCode();booking.paid=true;
+// Do not retain payment-card data. Clear fields immediately after simulated authorization.
+$('cardNumber').value='';$('cvv').value='';$('expiry').value='';$('cardName').value='';
+buildSeats();showOnly('seatsPanel');setStep(5);$('seatsPanel').scrollIntoView({behavior:'smooth'});
+});
+let seatLegs=[],seatSelections={},activeSeatLeg=0,reservationSeatEditCode='';
+const PREMIUM_SEAT_FEE=35;
+function resumeSeatSelection(code){
+ const r=getReservations()[String(code||'').toUpperCase()];
+ if(!r){toast('No se encontró la reserva.');return}
+ if(!r.checkIn?.completedAt){toast('Primero completa los datos del check-in de todos los pasajeros.');return}
+ if(!r.flight||!r.fare){toast('No se pudo recuperar la información del vuelo.');return}
+ reservationSeatEditCode=r.confirmation;
+ booking={...r,passengers:r.passengerList?.length||r.passengers||1,passengerList:r.passengerList||[],confirmation:r.confirmation,from:r.from,to:r.to,depart:r.depart};
+ selectedFlight={...r.flight};selectedFare={...r.fare};
+ seatLegs=getSeatLegs();seatSelections={};seatLegs.forEach((_,i)=>seatSelections[i]=[]);activeSeatLeg=0;
+ const panel=$('checkInPanel');
+ panel.innerHTML=`<div class="checkin-box" id="checkInSeatPicker"><h3 style="margin-top:0">Selecciona tus asientos</h3><p class="muted">Elige un asiento disponible en el mismo mapa de cabina de DREAM FLY DM. Selecciona uno por pasajero y por cada tramo.</p><div class="summary" id="ciSeatSummary">Selecciona <strong>${booking.passengers} asientos por cada tramo</strong>. Las filas 1 y 2 tienen un cargo adicional de US$ 35.00.</div><div class="seat-legs" id="ciSeatLegTabs" aria-label="Tramos del viaje"></div><div class="seat-map-note">Disponible · Seleccionado · Preferencial + US$ 35 · Ocupado</div><div class="seatlegend"><span><i class="legendbox" style="background:white;border:1px solid #9fb5c8"></i>Disponible</span><span><i class="legendbox" style="background:#0878d1"></i>Seleccionado</span><span><i class="legendbox" style="background:#fff1c9;border:1px solid #e3b64e"></i>Preferencial + US$ 35</span><span><i class="legendbox" style="background:#dbe3eb"></i>Ocupado</span></div><div class="seatmap"><div class="plane-label">FRENTE DE LA AERONAVE</div><div id="ciSeatRows"></div><div class="summary" id="ciSeatLegSummary" style="margin-top:16px"></div><div class="plane-label" style="margin-top:20px">PARTE POSTERIOR</div></div><div class="checkin-actions"><button class="btn primary" type="button" id="ciConfirmSeat" disabled>Completa los asientos de todos los tramos</button><button class="btn secondary" type="button" onclick="document.getElementById('checkInSeatPicker').remove();reservationSeatEditCode=''">Cancelar</button></div></div>`;
+ renderSeatLeg();
+ $('ciConfirmSeat').addEventListener('click',confirmSeatSelection);
+ $('checkInSeatPicker').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function getSeatLegs(){
+ const stop=String(selectedFlight?.stop||''),match=stop.match(/\(([A-Z]{3})\)/);
+ if(!/escala/i.test(stop)||!match)return [{from:booking.from,to:booking.to,label:`${booking.from} → ${booking.to}`,flight:selectedFlight.number}];
+ const hub=match[1];
+ return [{from:booking.from,to:hub,label:`${booking.from} → ${hub}`,flight:selectedFlight.number+'-1'},{from:hub,to:booking.to,label:`${hub} → ${booking.to}`,flight:selectedFlight.number+'-2'}];
+}
+function seatFee(seat){return Number(String(seat||'').match(/\d+/)?.[0]||0)<=2&&!!seat?PREMIUM_SEAT_FEE:0}
+function buildSeats(){
+ $('selectSeatsLater').classList.remove('hidden');
+ seatLegs=getSeatLegs();seatSelections={};seatLegs.forEach((_,i)=>seatSelections[i]=[]);activeSeatLeg=0;
+ $('confirmSeat').disabled=true;$('confirmSeat').textContent='Confirmar asientos →';
+ $('seatSummary').innerHTML=`Selecciona <strong>${booking.passengers} asientos por cada tramo</strong>. Las filas 1 y 2 tienen un cargo adicional de US$ 35.00 por asiento.`;
+ renderSeatLeg();
+}
+function renderSeatLeg(){
+ const inline=!!reservationSeatEditCode;
+ const tabs=$(inline?'ciSeatLegTabs':'seatLegTabs'),rowsEl=$(inline?'ciSeatRows':'seatRows'),summaryEl=$(inline?'ciSeatLegSummary':'seatLegSummary'),confirmEl=$(inline?'ciConfirmSeat':'confirmSeat');
+ const leg=seatLegs[activeSeatLeg];
+ tabs.innerHTML=seatLegs.map((x,i)=>`<button type="button" class="seat-leg-btn ${i===activeSeatLeg?'active':''}" onclick="changeSeatLeg(${i})">Tramo ${i+1}: ${x.from} → ${x.to}</button>`).join('');
+ const rows=[];
+ for(let r=1;r<=30;r++){
+  let cells='';
+  ['A','B','C','D'].forEach((col,k)=>{
+   const seat=col+r,occupied=(([2,4,5,7,8,9,12,14,17,19,22,25,28].includes(r))&&((r+k+activeSeatLeg)%3===0));
+   const fee=seatFee(seat),selected=seatSelections[activeSeatLeg].includes(seat);
+   cells+=`<button type="button" class="seat ${occupied?'occupied':''} ${selected?'selected':''} ${fee?'premium':''}" ${occupied?'disabled':''} aria-label="Asiento ${seat}${fee?', cargo '+money(fee):', sin cargo'}" onclick="selectSeat('${seat}')"><span>${seat}</span>${fee?`<span class="seat-fee">+$${fee.toFixed(2)}</span>`:'<span class="seat-fee">Sin costo</span>'}</button>${k===1?'<span class="rownum">'+r+'</span>':''}`;
+  });
+  rows.push(`<div class="seatrow">${cells}</div>`);
+ }
+ rowsEl.innerHTML=rows.join('');
+ const chosen=seatSelections[activeSeatLeg],fee=chosen.reduce((sum,x)=>sum+seatFee(x),0);
+ summaryEl.innerHTML=`<strong>Tramo ${activeSeatLeg+1}: ${leg.from} → ${leg.to}</strong><div class="seat-summary-line"><span>Asientos seleccionados</span><strong>${chosen.length}/${booking.passengers}: ${chosen.join(', ')||'Pendientes'}</strong></div><div class="seat-summary-line"><span>Cargos preferenciales de este tramo</span><strong>${money(fee)}</strong></div>`;
+ const allComplete=seatLegs.every((_,i)=>seatSelections[i].length===booking.passengers);
+ const totalFees=seatLegs.reduce((sum,_,i)=>sum+seatSelections[i].reduce((a,x)=>a+seatFee(x),0),0);
+ confirmEl.disabled=!allComplete;
+ confirmEl.textContent=allComplete?(inline?`Confirmar nuevos asientos · ${money(totalFees)} →`:`Confirmar asientos · ${money(totalFees)} →`):'Completa los asientos de todos los tramos';
+}
+
+function changeSeatLeg(i){activeSeatLeg=i;renderSeatLeg()}
+function selectSeat(seat){
+ const list=seatSelections[activeSeatLeg];
+ if(list.includes(seat))seatSelections[activeSeatLeg]=list.filter(x=>x!==seat);
+ else if(list.length<booking.passengers)seatSelections[activeSeatLeg].push(seat);
+ else{toast('Ya seleccionaste un asiento para cada pasajero en este tramo.');return}
+ renderSeatLeg();
+}
+function getSeatAssignments(){
+ return seatLegs.map((leg,i)=>({from:leg.from,to:leg.to,label:leg.label,flight:leg.flight,seats:[...seatSelections[i]],totalFee:seatSelections[i].reduce((sum,seat)=>sum+seatFee(seat),0)}));
+}
+function getSeatTotal(){return getSeatAssignments().reduce((sum,leg)=>sum+leg.totalFee,0)}
+function confirmSeatSelection(){
+ if(!seatLegs.every((_,i)=>seatSelections[i].length===booking.passengers))return;
+ booking.seatAssignments=getSeatAssignments();booking.seatTotal=getSeatTotal();booking.seats=booking.seatAssignments[0]?.seats||[];booking.seat=booking.seats[0];
+ if(reservationSeatEditCode){
+  const code=reservationSeatEditCode;saveActiveReservation();
+  const updated=getReservations()[code];
+  $('lookupResult').innerHTML=reservationMarkup(updated);
+  const box=$('lookupResult').querySelector('.checkin-box');
+  if(box){const msg=document.createElement('div');msg.className='notice';msg.innerHTML='<strong>Asientos actualizados correctamente.</strong><br>Ya puedes descargar nuevamente tu pase de abordar con los nuevos asientos desde Gestionar reserva.';box.appendChild(msg)}
+  reservationSeatEditCode='';toast('Asientos guardados. El pase de abordar fue actualizado.');
+  $('lookupResult').scrollIntoView({behavior:'smooth',block:'start'});return;
+ }
+ boarding={...booking,flight:selectedFlight,fare:selectedFare,seatAssignments:booking.seatAssignments,seatTotal:booking.seatTotal};saveActiveReservation();renderBoarding();$('boardingTitle').textContent='Tu pase de abordar';showOnly('boardingPanel');setStep(6);$('boardingPanel').scrollIntoView({behavior:'smooth'});
+}
+$('confirmSeat').addEventListener('click',confirmSeatSelection);
+$('selectSeatsLater').addEventListener('click',()=>{
+ booking.seatAssignments=[];booking.seatTotal=0;booking.seats=[];booking.seat=null;
+ boarding={...booking,flight:selectedFlight,fare:selectedFare,seatAssignments:[],seatTotal:0,seats:[]};
+ saveActiveReservation();renderBoarding();showOnly('boardingPanel');setStep(6);
+ $('boardingPanel').scrollIntoView({behavior:'smooth'});
+ toast('Reserva guardada. Podrás seleccionar tus asientos al realizar el check-in.');
+});
+
+function invoiceAmounts(gross){const total=Number(gross)||0;const base=total/1.12;return {base,iva:total-base,total};}
+function invoiceHtml({number,customer,reference,date,items,total,label,taxFree=false}){
+ const a=invoiceAmounts(total);
+ const rows=items.map(it=>`<tr><td>${escapeHTML(it.description)}</td><td>${it.quantity||1}</td><td>${money(it.unitPrice)}</td><td>${money((it.quantity||1)*it.unitPrice)}</td></tr>`).join('');
+ return `<div class="invoice-head"><div><div class="invoice-brand">DREAM FLY DM</div><h2>FACTURA ELECTRÓNICA</h2><p>${taxFree?'Documento tributario ficticio · Compra Duty Free sin IVA':'Documento tributario ficticio · IVA incluido al 12%'}</p></div><div class="invoice-stamp">FACTURA<br><strong>${escapeHTML(number)}</strong></div></div>
+ <div class="invoice-meta"><div><strong>Cliente:</strong> ${escapeHTML(customer||'Consumidor final')}</div><div><strong>Fecha:</strong> ${escapeHTML(date||new Date().toLocaleDateString('es-GT'))}</div><div><strong>Referencia:</strong> ${escapeHTML(reference||'')}</div><div><strong>Concepto:</strong> ${escapeHTML(label||'Compra')}</div></div>
+ <table class="invoice-table"><thead><tr><th>Descripción</th><th>Cant.</th><th>Precio unitario</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="invoice-totals">${taxFree?`<div class="invoice-total-row"><span>Subtotal</span><strong>${money(total)}</strong></div><div class="invoice-total-row"><span>IVA</span><strong>US$ 0.00</strong></div>`:`<div class="invoice-total-row"><span>Subtotal (sin IVA)</span><strong>${money(a.base)}</strong></div><div class="invoice-total-row"><span>IVA 12%</span><strong>${money(a.iva)}</strong></div>`}<div class="invoice-total-row grand"><span>Total</span><strong>${money(total)}</strong></div></div>
+ <p class="invoice-legal">Factura ficticia generada únicamente para demostración. No corresponde a una factura electrónica FEL ni tiene validez fiscal ante la SAT de Guatemala.</p>`;
+}
+function downloadHtmlDocument(filename,title,body){
+ const doc=`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${title}</title><style>body{font:14px Arial,sans-serif;color:#172b42;margin:30px}.invoice-sheet{max-width:800px;margin:auto}.invoice-head{display:flex;justify-content:space-between;border-bottom:2px solid #173d60;padding-bottom:15px}.invoice-brand{font-weight:900;color:#0878d1;letter-spacing:2px}.invoice-stamp{border:1px solid #aaa;padding:10px}.invoice-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f4f7fa;padding:12px;margin:18px 0}.invoice-table{width:100%;border-collapse:collapse}.invoice-table td,.invoice-table th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.invoice-table td:last-child,.invoice-table th:last-child{text-align:right}.invoice-totals{margin:20px 0 0 auto;width:300px}.invoice-total-row{display:flex;justify-content:space-between;padding:5px}.grand{border-top:2px solid #173d60;font-weight:bold}.invoice-legal{margin-top:25px;color:#667;font-size:12px}</style></head><body>${body}</body></html>`;
+ const blob=new Blob([doc],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadTicketInvoice(){if(!boarding)return;downloadHtmlDocument('Factura_DREAM_FLY_DM_'+boarding.confirmation+'.html','Factura DREAM FLY DM',$('ticketInvoice').innerHTML)}
+function downloadDutyInvoice(){downloadHtmlDocument('Factura_Duty_Free_DREAM_FLY_DM.html','Factura Duty Free DREAM FLY DM',$('dutyInvoicePreview').innerHTML)}
+
+function boardingPassMarkup(b){
+ const people=b.passengerList||[{name:(b.firstName||'')+' '+(b.lastName||''),age:'',type:'Adulto'}];
+ return people.map((p,i)=>`<div class="boarding">
+ <div class="boardingtop"><div><div style="font-size:.72rem;letter-spacing:1.5px;color:#a9d9ee">DREAM FLY DM</div><h3>PASE DE ABORDAR ${i+1} DE ${people.length}</h3></div><div style="text-align:right"><small style="color:#b8cadb">CÓDIGO DE RESERVA</small><div class="code" style="color:#fff;font-weight:900">${escapeHTML(b.confirmation)}</div></div></div>
+ <div class="boardingbody"><div style="font-weight:850;color:#0878d1">TARJETA DE EMBARQUE · ${escapeHTML(b.flight?.number||'')}</div>
+ <div class="boardingroute"><div><strong>${escapeHTML(b.from||'')}</strong><span>${escapeHTML(airports[b.from]?.name||b.from||'')}</span></div><div style="color:#0878d1;font-size:1.5rem">✈</div><div><strong>${escapeHTML(b.to||'')}</strong><span>${escapeHTML(airports[b.to]?.name||b.to||'')}</span></div></div>
+ <div class="boardinggrid"><div><small>NOMBRE DEL PASAJERO</small><strong>${escapeHTML(p.name)}</strong></div><div><small>EDAD / TIPO</small><strong>${p.age!==''?escapeHTML(p.age)+' años · ':''}${escapeHTML(p.type||'')}</strong></div><div><small>FECHA</small><strong>${escapeHTML(b.depart||'')}</strong></div><div><small>ASIENTOS POR TRAMO</small><strong style="font-size:.92rem;color:#0878d1">${(b.seatAssignments||[]).map((leg,j)=>`Tramo ${j+1} (${escapeHTML(leg.from)} → ${escapeHTML(leg.to)}): ${escapeHTML(leg.seats?.[i]||'Pendiente')}${seatFee(leg.seats?.[i]||'')?' · '+money(seatFee(leg.seats[i])):''}`).join('<br>')||escapeHTML(b.seats?.[i]||b.seat||'Pendiente')}</strong></div><div><small>VUELO</small><strong>${escapeHTML(b.flight?.number||'')}</strong></div><div><small>RUTA</small><strong>${escapeHTML(b.flight?.route||'Vuelo directo')}</strong></div><div><small>TARIFA</small><strong>${escapeHTML(b.fare?.name||'')}</strong></div><div><small>EMBARQUE</small><strong>Consultar pantallas</strong></div><div style="grid-column:1/-1"><small>EQUIPAJE INCLUIDO</small><strong>${(b.fare?.bags||[]).map(escapeHTML).join(' · ')}</strong></div></div></div>
+ <div class="boardingfoot"><span>Presentarse en puerta según indicación del aeropuerto.</span><strong>${escapeHTML(b.confirmation)}</strong></div></div>`).join('');
+}
+function renderBoarding(){
+ const b=boarding,people=b.passengerList||[{name:(b.firstName||'')+' '+(b.lastName||''),age:'',type:'Adulto'}];
+ $('boardingPass').innerHTML=boardingPassMarkup(b);
+ const flightTotal=Number(b.fare.price||0),seatTotal=Number(b.seatTotal||0),total=flightTotal+seatTotal;
+ const invoiceItems=(b.fare.passengerPrices||[{name:people[0]?.name||'Pasajero',price:flightTotal}]).map(p=>({description:'Boleto aéreo · '+p.name+' · Vuelo '+b.flight.number+' · '+b.fare.name,quantity:1,unitPrice:p.price}));
+ (b.seatAssignments||[]).forEach((leg)=>leg.seats.forEach((seat,passengerIndex)=>{const fee=seatFee(seat);if(fee)invoiceItems.push({description:`Asiento preferencial ${seat} · ${leg.from} → ${leg.to} · ${people[passengerIndex]?.name||'Pasajero'}`,quantity:1,unitPrice:fee})}));
+ $('ticketInvoice').innerHTML=invoiceHtml({number:'DF-'+b.confirmation,customer:people.map(p=>p.name).join(', '),reference:b.confirmation,date:b.depart,label:'Boletos aéreos y selección de asientos',items:invoiceItems,total});
+}
+function downloadSavedPass(code){
+ const r=getReservations()[String(code||'').toUpperCase()];
+ if(!r){toast('No se encontró la reserva.');return}
+ const passData={...r,flight:r.flight||{},fare:r.fare||{},seatAssignments:r.seatAssignments||[],seats:r.seats||[]};
+ const passMarkup=boardingPassMarkup(passData);
+ const styles=Array.from(document.querySelectorAll('style')).map(el=>el.innerHTML).join('\n');
+ const documentHtml=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pase de abordar DREAM FLY DM · ${escapeHTML(r.confirmation)}</title><style>${styles}
+body{margin:0;padding:28px;background:#eef7ff;font-family:Arial,sans-serif}.boarding-download{max-width:900px;margin:0 auto}.boarding-download .boarding{margin:0 auto 22px;break-inside:avoid;box-shadow:0 12px 30px rgba(15,45,75,.14)}@media print{body{padding:0;background:#fff}.boarding-download .boarding{box-shadow:none;margin-bottom:12px}}</style></head><body><main class="boarding-download">${passMarkup}</main><script>window.addEventListener('load',()=>{document.title='Pase de abordar DREAM FLY DM';});<\/script></body></html>`;
+ const blob=new Blob([documentHtml],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Pase_Abordar_DREAM_FLY_DM_'+r.confirmation+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function downloadPass(){if(!boarding)return;downloadSavedPass(boarding.confirmation)}
+
+</script>
+</body></html>
